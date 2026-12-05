@@ -1,0 +1,39 @@
+<section
+  id="tecnologias"
+  aria-labelledby="tecnologias-titulo"
+  class="border-line border-t py-16 sm:py-20"
+>
+  <div appReveal class="mx-auto mb-10 max-w-2xl text-center">
+    <h2 id="tecnologias-titulo" class="text-3xl font-semibold tracking-tight sm:text-4xl">
+      Tecnologías
+    </h2>
+    <p class="text-muted mt-4 text-lg">
+      Las herramientas con las que construyo, del servidor a la interfaz.
+    </p>
+  </div>
+  <div class="mx-auto max-w-4xl space-y-8">
+    @for (group of portfolio.skillGroups; track group.title) {
+      <div appReveal>
+        <h3 class="text-muted mb-3 flex items-center justify-center gap-2 font-medium">
+          <ng-icon [name]="group.icon" size="1.15rem" aria-hidden="true" />{{ group.title }}
+        </h3>
+        <ul class="flex flex-wrap justify-center gap-3">
+          @for (skill of group.skills; track skill.text) {
+            <li
+              [style.--brand]="skill.color"
+              class="group border-line flex items-center gap-2 rounded-xl border bg-white px-4 py-3 font-medium transition hover:-translate-y-1 hover:border-(--brand) hover:shadow-md"
+            >
+              <ng-icon
+                [name]="skill.icon"
+                class="transition-colors group-hover:text-(--brand)!"
+                size="1.35rem"
+                aria-hidden="true"
+              />
+              {{ skill.text }}
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+</section>

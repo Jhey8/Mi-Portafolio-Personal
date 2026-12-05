@@ -1,0 +1,51 @@
+import { bootstrapGithub, bootstrapLinkedin, bootstrapWhatsapp } from '@ng-icons/bootstrap-icons';
+import { faBrandJava } from '@ng-icons/font-awesome/brands';
+import * as lucide from '@ng-icons/lucide';
+import * as simple from '@ng-icons/simple-icons';
+import { tablerBrandMysql, tablerBrandVscode } from '@ng-icons/tabler-icons';
+
+/** Registro único de iconos: solo lo que se lista aquí entra en el paquete final. */
+export const ICONS = {
+  bootstrapGithub,
+  bootstrapLinkedin,
+  bootstrapWhatsapp,
+  faBrandJava,
+  lucideBoxes: lucide.lucideBoxes,
+  lucideCheck: lucide.lucideCheck,
+  lucideCpu: lucide.lucideCpu,
+  lucideDownload: lucide.lucideDownload,
+  lucideGraduationCap: lucide.lucideGraduationCap,
+  lucideLayoutDashboard: lucide.lucideLayoutDashboard,
+  lucideMail: lucide.lucideMail,
+  lucideMapPin: lucide.lucideMapPin,
+  lucideMenu: lucide.lucideMenu,
+  lucideX: lucide.lucideX,
+  lucideZoomIn: lucide.lucideZoomIn,
+  lucideMonitor: lucide.lucideMonitor,
+  lucideMonitorPlay: lucide.lucideMonitorPlay,
+  lucidePackage: lucide.lucidePackage,
+  lucideSend: lucide.lucideSend,
+  lucideServer: lucide.lucideServer,
+  lucideShieldCheck: lucide.lucideShieldCheck,
+  lucideShoppingCart: lucide.lucideShoppingCart,
+  lucideStore: lucide.lucideStore,
+  lucideUser: lucide.lucideUser,
+  lucideWrench: lucide.lucideWrench,
+  simpleAngular: simple.simpleAngular,
+  simpleBootstrap: simple.simpleBootstrap,
+  simpleCss: simple.simpleCss,
+  simpleFlyway: simple.simpleFlyway,
+  simpleFigma: simple.simpleFigma,
+  simpleGit: simple.simpleGit,
+  simpleGithub: simple.simpleGithub,
+  simpleHtml5: simple.simpleHtml5,
+  simpleJavascript: simple.simpleJavascript,
+  simpleMariadb: simple.simpleMariadb,
+  simpleReact: simple.simpleReact,
+  simpleSpringboot: simple.simpleSpringboot,
+  simpleTailwindcss: simple.simpleTailwindcss,
+  simpleThymeleaf: simple.simpleThymeleaf,
+  simpleTypescript: simple.simpleTypescript,
+  tablerBrandMysql,
+  tablerBrandVscode,
+};
