@@ -8,3 +8,8 @@ desktop.ini
 
 # Logs
 *.log
+
+# Angular
+/node_modules
+/dist
+/.angular

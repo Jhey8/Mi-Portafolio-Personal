@@ -1,0 +1,90 @@
+<section id="sistema" aria-labelledby="sistema-titulo" class="py-16 sm:py-24">
+  <div appReveal class="mx-auto max-w-2xl text-center">
+    <h2 id="sistema-titulo" class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+      {{ system.name }}
+    </h2>
+    <p class="text-muted mt-4 text-lg">{{ system.description }}</p>
+    <ul aria-label="Tecnologías del sistema" class="mt-6 flex flex-wrap justify-center gap-2">
+      @for (technology of system.technologies; track technology.text) {
+        <li
+          [style.--brand]="technology.color"
+          class="flex items-center gap-2 rounded-lg border border-(--brand)/20 bg-(--brand)/8 py-1.5 pr-3 pl-2 text-sm font-medium"
+        >
+          <span class="grid size-6 place-items-center rounded-md bg-white shadow-sm">
+            <ng-icon
+              [name]="technology.icon"
+              class="text-(--brand)!"
+              size="0.95rem"
+              aria-hidden="true"
+            />
+          </span>
+          {{ technology.text }}
+        </li>
+      }
+    </ul>
+  </div>
+
+  <app-devices />
+
+  <div
+    role="tablist"
+    aria-label="Módulos del sistema"
+    class="mt-12 flex flex-wrap justify-center gap-2"
+  >
+    @for (module of system.modules; track module.id; let i = $index) {
+      <button
+        #tab
+        type="button"
+        role="tab"
+        [id]="'tab-' + module.id"
+        [attr.aria-controls]="'panel-' + module.id"
+        [attr.aria-selected]="selected() === i"
+        [tabindex]="selected() === i ? 0 : -1"
+        (click)="selected.set(i)"
+        (keydown)="onKeydown($event)"
+        class="btn border-line aria-selected:border-night aria-selected:bg-night cursor-pointer gap-2 bg-white aria-selected:text-white"
+      >
+        <ng-icon [name]="module.icon" size="1.1rem" aria-hidden="true" />
+        {{ module.title }}
+      </button>
+    }
+  </div>
+
+  @for (module of system.modules; track module.id; let i = $index) {
+    <div
+      role="tabpanel"
+      [id]="'panel-' + module.id"
+      [attr.aria-labelledby]="'tab-' + module.id"
+      [hidden]="selected() !== i"
+      class="mt-8"
+    >
+      <ul class="mx-auto grid max-w-4xl gap-3 sm:grid-cols-2">
+        @for (feature of module.features; track feature) {
+          <li class="border-line flex items-start gap-3 rounded-xl border bg-white p-4">
+            <ng-icon name="lucideCheck" class="text-accent! mt-1 shrink-0" aria-hidden="true" />
+            {{ feature }}
+          </li>
+        }
+      </ul>
+    </div>
+  }
+
+  <div
+    class="bg-night on-night mt-14 flex flex-wrap items-center justify-between gap-6 rounded-2xl p-8 text-white"
+  >
+    <div>
+      <h3 class="text-xl font-semibold">¿Quieres verlo funcionando?</h3>
+      <p class="mt-1 text-slate-300">Coordinamos una demostración por WhatsApp.</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-5">
+      <a
+        class="btn border-blue-600 bg-blue-600 hover:bg-blue-700"
+        [href]="portfolio.demoUrl"
+        target="_blank"
+        rel="noopener"
+      >
+        <ng-icon name="lucideMonitorPlay" size="1.1rem" aria-hidden="true" />Solicitar demo
+      </a>
+    </div>
+  </div>
+</section>
