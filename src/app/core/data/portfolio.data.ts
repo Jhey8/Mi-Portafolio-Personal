@@ -7,7 +7,7 @@ export const PROFILE: Profile = {
   about:
     'Estudio Ingeniería de Sistemas e Informática. Trabajo el backend con Spring Boot y la interfaz con Angular o React y Tailwind CSS. Aprendo construyendo proyectos propios.',
   facts: [
-    { icon: 'lucideMapPin', text: 'Chiclayo, Perú. Presencial o remoto' },
+    { icon: 'lucideMapPin', text: 'Chiclayo, Perú' },
     { icon: 'lucideGraduationCap', text: '9.° ciclo en la UTP' },
   ],
   email: 'jheymybm@hotmail.com',
@@ -19,13 +19,13 @@ export const PROFILE: Profile = {
 };
 
 export const SYSTEM: SystemProduct = {
-  name: 'Sistema de inventario y ventas JBM',
+  name: 'Sistema de inventario y ventas',
   description:
     'Punto de venta, control de almacén y tienda en línea para minimarkets, tiendas y otros negocios.',
   technologies: [
     { icon: 'faBrandJava', text: 'Java 21', color: '#c85f00' },
     { icon: 'simpleSpringboot', text: 'Spring Boot 4', color: '#4f8a2b' },
-    { icon: 'simpleMariadb', text: 'MariaDB', color: '#003545' },
+    { icon: 'tablerBrandMysql', text: 'MySQL', color: '#00758f' },
     { icon: 'simpleFlyway', text: 'Flyway', color: '#cc0200' },
     { icon: 'simpleThymeleaf', text: 'Thymeleaf', color: '#005f0f' },
     { icon: 'simpleJavascript', text: 'JavaScript', color: '#a16207' },
@@ -100,17 +100,6 @@ export const SYSTEM: SystemProduct = {
         'Pedidos con pago por Yape o transferencia.',
         'Recojo en tienda por horarios con cupo.',
         'Libro de reclamaciones.',
-      ],
-    },
-    {
-      id: 'plataforma',
-      icon: 'lucideShieldCheck',
-      title: 'Plataforma',
-      features: [
-        'Una base de datos independiente por negocio.',
-        'Acceso de cada negocio por su subdominio.',
-        'Planes, suscripciones y soporte desde un panel central.',
-        'Auditoría de cambios y verificación en dos pasos.',
       ],
     },
   ],

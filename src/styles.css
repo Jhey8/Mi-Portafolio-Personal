@@ -10,6 +10,15 @@
   --color-accent: #1d4ed8;
   --animate-rise: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 
+  --animate-fade: fade 1.6s ease-out both;
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+      scale: 1.06;
+    }
+  }
+
   @keyframes rise {
     from {
       opacity: 0;
@@ -47,8 +56,44 @@
   @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
 }
 
+/*
+ * Botón con relleno "líquido": una mancha redondeada sube desde abajo girando, así su borde
+ * ondula mientras cubre el botón. Cada botón define --btn-fill (relleno) y --btn-text (texto).
+ */
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors disabled:opacity-60;
+  @apply relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-full border px-5 py-2.5 text-sm font-semibold transition-[color,border-color] duration-500 disabled:opacity-60;
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: 100%;
+    width: max(9rem, 160%);
+    aspect-ratio: 1;
+    translate: -50% 0;
+    border-radius: 38%;
+    background: var(--btn-fill, currentColor);
+    transition:
+      top 0.9s cubic-bezier(0.45, 0.05, 0.35, 1),
+      rotate 0.9s cubic-bezier(0.45, 0.05, 0.35, 1);
+  }
+
+  &:is(:hover, :focus-visible):not(:disabled) {
+    color: var(--btn-text, inherit);
+    border-color: var(--btn-fill, currentColor);
+  }
+
+  &:is(:hover, :focus-visible):not(:disabled)::before {
+    top: -40%;
+    rotate: 180deg;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      transition: none;
+    }
+  }
 }
 
 @utility link {
