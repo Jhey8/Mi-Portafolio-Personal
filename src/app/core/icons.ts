@@ -40,7 +40,6 @@ export const ICONS = {
   simpleGithub: simple.simpleGithub,
   simpleHtml5: simple.simpleHtml5,
   simpleJavascript: simple.simpleJavascript,
-  simpleMariadb: simple.simpleMariadb,
   simpleReact: simple.simpleReact,
   simpleSpringboot: simple.simpleSpringboot,
   simpleTailwindcss: simple.simpleTailwindcss,

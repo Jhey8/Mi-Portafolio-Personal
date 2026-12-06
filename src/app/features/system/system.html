@@ -1,6 +1,9 @@
-<section id="sistema" aria-labelledby="sistema-titulo" class="py-16 sm:py-24">
+<section id="proyectos" aria-labelledby="proyectos-titulo" class="py-16 sm:py-24">
   <div appReveal class="mx-auto max-w-2xl text-center">
-    <h2 id="sistema-titulo" class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+    <h2
+      id="proyectos-titulo"
+      class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl"
+    >
       {{ system.name }}
     </h2>
     <p class="text-muted mt-4 text-lg">{{ system.description }}</p>
@@ -42,7 +45,7 @@
         [tabindex]="selected() === i ? 0 : -1"
         (click)="selected.set(i)"
         (keydown)="onKeydown($event)"
-        class="btn border-line aria-selected:border-night aria-selected:bg-night cursor-pointer gap-2 bg-white aria-selected:text-white"
+        class="btn border-line aria-selected:border-night aria-selected:bg-night cursor-pointer bg-white [--btn-fill:var(--color-night)] [--btn-text:var(--color-white)] aria-selected:text-white"
       >
         <ng-icon [name]="module.icon" size="1.1rem" aria-hidden="true" />
         {{ module.title }}
@@ -78,7 +81,7 @@
     </div>
     <div class="flex flex-wrap items-center gap-5">
       <a
-        class="btn border-blue-600 bg-blue-600 hover:bg-blue-700"
+        class="btn border-blue-600 bg-blue-600 [--btn-fill:var(--color-white)] [--btn-text:var(--color-night)]"
         [href]="portfolio.demoUrl"
         target="_blank"
         rel="noopener"

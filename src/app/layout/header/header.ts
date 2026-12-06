@@ -24,7 +24,7 @@ export class Header {
   protected readonly open = signal(false);
   protected readonly links = [
     { id: 'inicio', label: 'Sobre mí', icon: 'lucideUser' },
-    { id: 'sistema', label: 'Sistema', icon: 'lucideBoxes' },
+    { id: 'proyectos', label: 'Proyectos', icon: 'lucideBoxes' },
     { id: 'tecnologias', label: 'Tecnologías', icon: 'lucideCpu' },
     { id: 'contacto', label: 'Contacto', icon: 'lucideMail' },
   ];
