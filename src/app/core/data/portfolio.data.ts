@@ -61,7 +61,7 @@ export const SYSTEM: SystemProduct = {
       icon: 'lucideLayoutDashboard',
       title: 'Panel',
       features: [
-        'Ventas del día y del mes, utilidad y cuentas por cobrar.',
+        'Ventas del día y del mes, clientes frecuentes, productos y categorías mas vendidas, y cuentas por cobrar.',
         'Alertas de productos agotados, con stock bajo o por vencer.',
         'Pedidos web pendientes de confirmar.',
         'Reportes de ventas, utilidad, movimientos y reabastecimiento.',
@@ -72,10 +72,10 @@ export const SYSTEM: SystemProduct = {
       icon: 'lucideShoppingCart',
       title: 'Ventas y caja',
       features: [
-        'Punto de venta con pago simple o mixto.',
+        'Punto de venta al contado y crédit con pago simple o mixto.',
         'Apertura, movimientos y cierre de caja.',
-        'Créditos en cuotas con recordatorios por WhatsApp.',
-        'Cotizaciones en PDF que se convierten en venta.',
+        'Créditos en cuotas con recordatorios al cliente.',
+        'Cotizaciones por correo y WhatsApp en PDF.',
         'Comprobantes electrónicos mediante Nubefact.',
       ],
     },
@@ -98,7 +98,7 @@ export const SYSTEM: SystemProduct = {
       features: [
         'Catálogo con categorías, ofertas y más vendidos.',
         'Pedidos con pago por Yape o transferencia.',
-        'Recojo en tienda por horarios con cupo.',
+        'Recojo en tienda por horarios con cupos.',
         'Libro de reclamaciones.',
       ],
     },
