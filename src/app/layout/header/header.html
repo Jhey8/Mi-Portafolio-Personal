@@ -25,7 +25,7 @@
               <a
                 [href]="'#' + link.id"
                 [attr.aria-current]="active() === link.id ? 'location' : null"
-                class="aria-[current]:text-night flex items-center gap-2 rounded-full px-3 py-2 text-slate-300 transition-colors hover:bg-white/10 hover:text-white aria-[current]:bg-white"
+                class="aria-[current]:text-white flex items-center gap-2 rounded-full px-3 py-2 text-slate-300 transition-colors hover:bg-white/10 hover:text-white aria-[current]:bg-white/15"
               >
                 <ng-icon [name]="link.icon" size="1.1rem" aria-hidden="true" />{{ link.label }}
               </a>
@@ -47,7 +47,7 @@
             <a
               [href]="'#' + link.id"
               [attr.aria-current]="active() === link.id ? 'location' : null"
-              class="aria-[current]:text-night flex items-center gap-3 rounded-2xl px-4 py-3 text-slate-200 hover:bg-white/10 aria-[current]:bg-white"
+              class="aria-[current]:text-white flex items-center gap-3 rounded-2xl px-4 py-3 text-slate-200 hover:bg-white/10 aria-[current]:bg-white/15"
               (click)="close()"
             >
               <ng-icon [name]="link.icon" size="1.2rem" aria-hidden="true" />{{ link.label }}
