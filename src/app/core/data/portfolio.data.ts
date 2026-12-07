@@ -80,7 +80,7 @@ export const SYSTEM: SystemProduct = {
       icon: 'lucideShoppingCart',
       title: 'Ventas y caja',
       features: [
-        'Punto de venta al contado y crédit con pago simple o mixto.',
+        'Punto de venta al contado y crédito con pago simple o mixto.',
         'Apertura, movimientos y cierre de caja.',
         'Créditos en cuotas con recordatorios al cliente.',
         'Cotizaciones por correo y WhatsApp en PDF.',
