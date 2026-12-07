@@ -96,6 +96,11 @@
   }
 }
 
+/* Campo de formulario: fondo papel que se vuelve blanco y con halo azul al escribir. */
+@utility field {
+  @apply border-line bg-paper w-full rounded-xl border px-4 py-3 transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-slate-400 hover:border-slate-300 focus:border-accent focus:bg-white focus:ring-4 focus:ring-blue-600/15 focus:outline-none aria-invalid:border-red-700 aria-invalid:focus:ring-red-700/15;
+}
+
 @utility link {
   @apply decoration-line hover:text-accent hover:decoration-accent underline underline-offset-4;
 }

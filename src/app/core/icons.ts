@@ -1,4 +1,9 @@
-import { bootstrapGithub, bootstrapLinkedin, bootstrapWhatsapp } from '@ng-icons/bootstrap-icons';
+import {
+  bootstrapGithub,
+  bootstrapInstagram,
+  bootstrapLinkedin,
+  bootstrapWhatsapp,
+} from '@ng-icons/bootstrap-icons';
 import { faBrandJava } from '@ng-icons/font-awesome/brands';
 import * as lucide from '@ng-icons/lucide';
 import * as simple from '@ng-icons/simple-icons';
@@ -7,11 +12,15 @@ import { tablerBrandMysql, tablerBrandVscode } from '@ng-icons/tabler-icons';
 /** Registro único de iconos: solo lo que se lista aquí entra en el paquete final. */
 export const ICONS = {
   bootstrapGithub,
+  bootstrapInstagram,
   bootstrapLinkedin,
   bootstrapWhatsapp,
   faBrandJava,
+  lucideArrowUpRight: lucide.lucideArrowUpRight,
   lucideBoxes: lucide.lucideBoxes,
   lucideCheck: lucide.lucideCheck,
+  lucideCircleAlert: lucide.lucideCircleAlert,
+  lucideCircleCheck: lucide.lucideCircleCheck,
   lucideCpu: lucide.lucideCpu,
   lucideDownload: lucide.lucideDownload,
   lucideGraduationCap: lucide.lucideGraduationCap,
@@ -40,6 +49,7 @@ export const ICONS = {
   simpleGithub: simple.simpleGithub,
   simpleHtml5: simple.simpleHtml5,
   simpleJavascript: simple.simpleJavascript,
+  simplePostgresql: simple.simplePostgresql,
   simpleReact: simple.simpleReact,
   simpleSpringboot: simple.simpleSpringboot,
   simpleTailwindcss: simple.simpleTailwindcss,

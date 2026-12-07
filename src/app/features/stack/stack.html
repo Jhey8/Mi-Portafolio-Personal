@@ -21,11 +21,11 @@
           @for (skill of group.skills; track skill.text) {
             <li
               [style.--brand]="skill.color"
-              class="group border-line flex items-center gap-2 rounded-xl border bg-white px-4 py-3 font-medium transition hover:-translate-y-1 hover:border-(--brand) hover:shadow-md"
+              class="group border-line flex items-center gap-2 rounded-xl border bg-white px-4 py-3 font-medium transition hover:-translate-y-1 hover:border-(--brand) hover:shadow-md [@media(hover:none)]:border-(--brand)/35"
             >
               <ng-icon
                 [name]="skill.icon"
-                class="transition-colors group-hover:text-(--brand)!"
+                class="transition-colors group-hover:text-(--brand)! [@media(hover:none)]:text-(--brand)!"
                 size="1.35rem"
                 aria-hidden="true"
               />

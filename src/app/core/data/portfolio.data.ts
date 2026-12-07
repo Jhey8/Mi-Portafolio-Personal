@@ -1,4 +1,11 @@
-import { Profile, SkillGroup, SystemProduct } from '../models/portfolio.model';
+import { NavLink, Profile, SkillGroup, SystemProduct } from '../models/portfolio.model';
+
+export const NAV_LINKS: readonly NavLink[] = [
+  { id: 'inicio', label: 'Sobre mí', icon: 'lucideUser' },
+  { id: 'proyectos', label: 'Proyectos', icon: 'lucideBoxes' },
+  { id: 'tecnologias', label: 'Tecnologías', icon: 'lucideCpu' },
+  { id: 'contacto', label: 'Contacto', icon: 'lucideMail' },
+];
 
 export const PROFILE: Profile = {
   name: 'Jheymy Barboza Mondragón',
@@ -15,6 +22,7 @@ export const PROFILE: Profile = {
   whatsappUrl: 'https://wa.me/51942231107',
   githubUrl: 'https://github.com/Jhey8',
   linkedinUrl: 'https://www.linkedin.com/in/jheymy-barboza-mondragon-423132387/',
+  instagramUrl: 'https://www.instagram.com/jhey_barboza10/',
   cvPath: 'docs/CV_Jheymy_Barboza_Mondragon_Desarrollador_Web.pdf',
 };
 
@@ -113,6 +121,7 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
       { icon: 'simpleSpringboot', text: 'Spring Boot', color: '#4f8a2b' },
       { icon: 'faBrandJava', text: 'Java', color: '#c85f00' },
       { icon: 'tablerBrandMysql', text: 'MySQL', color: '#31688f' },
+      { icon: 'simplePostgresql', text: 'PostgreSQL', color: '#336791' },
     ],
   },
   {

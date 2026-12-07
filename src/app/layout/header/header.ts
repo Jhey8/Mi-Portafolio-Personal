@@ -22,12 +22,7 @@ export class Header {
   private readonly scrollSpy = inject(ScrollSpyService);
   protected readonly active = this.scrollSpy.active;
   protected readonly open = signal(false);
-  protected readonly links = [
-    { id: 'inicio', label: 'Sobre mí', icon: 'lucideUser' },
-    { id: 'proyectos', label: 'Proyectos', icon: 'lucideBoxes' },
-    { id: 'tecnologias', label: 'Tecnologías', icon: 'lucideCpu' },
-    { id: 'contacto', label: 'Contacto', icon: 'lucideMail' },
-  ];
+  protected readonly links = this.portfolio.navLinks;
 
   constructor() {
     const destroyRef = inject(DestroyRef);
