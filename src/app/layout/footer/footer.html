@@ -1,3 +1,50 @@
-<footer class="border-line text-muted wrap border-t pt-8 pb-24 text-sm">
-  © {{ year }} {{ portfolio.profile.name }}
+<footer class="on-night bg-night text-slate-300">
+  <div class="wrap grid gap-10 py-14 md:grid-cols-[3fr_2fr] md:items-end">
+    <div>
+      <a href="#inicio" class="text-xl font-semibold text-white">{{ portfolio.profile.name }}</a>
+      <p class="mt-2">{{ portfolio.profile.role }}</p>
+
+      <ul
+        class="mt-6 flex gap-3 [--btn-fill:var(--color-white)] [--btn-text:var(--color-night)]"
+        aria-label="Redes y contacto"
+      >
+        @for (social of socials; track social.label) {
+          <li>
+            <a
+              class="btn border-white/20 px-3 text-white"
+              [href]="social.href"
+              [attr.target]="social.external ? '_blank' : null"
+              [attr.rel]="social.external ? 'noopener' : null"
+              [attr.aria-label]="social.label"
+              [title]="social.label"
+            >
+              <ng-icon [name]="social.icon" size="1.15rem" aria-hidden="true" />
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <nav aria-label="Pie de página" class="md:justify-self-end">
+      <ul class="grid w-max grid-cols-2 gap-x-8 gap-y-3 text-sm">
+        @for (link of portfolio.navLinks; track link.id) {
+          <li>
+            <a
+              [href]="'#' + link.id"
+              class="flex items-center gap-2 transition-colors hover:text-white"
+            >
+              <ng-icon [name]="link.icon" size="1rem" aria-hidden="true" />{{ link.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+
+  <div class="border-t border-white/10">
+    <!-- En teléfonos, más espacio abajo para que el botón flotante de WhatsApp no tape el texto. -->
+    <p class="wrap pt-6 pb-24 text-center text-sm text-slate-400 sm:pb-6">
+      © {{ year }} {{ portfolio.profile.name }}
+    </p>
+  </div>
 </footer>

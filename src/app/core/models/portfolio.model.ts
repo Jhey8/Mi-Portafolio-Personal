@@ -9,12 +9,20 @@ export interface Profile {
   whatsappUrl: string;
   githubUrl: string;
   linkedinUrl: string;
+  instagramUrl: string;
   cvPath: string;
 }
 
 export interface IconText {
   icon: string;
   text: string;
+}
+
+/** Enlace del menú: `id` es el id de la sección a la que lleva. */
+export interface NavLink {
+  id: string;
+  label: string;
+  icon: string;
 }
 
 export interface Skill extends IconText {

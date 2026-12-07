@@ -23,6 +23,31 @@ export class Contact {
   protected readonly profile = inject(PortfolioService).profile;
   protected readonly status = signal<Status>('idle');
 
+  /** Vías de contacto directo; `external` abre el enlace en otra pestaña. */
+  protected readonly channels = [
+    {
+      icon: 'lucideMail',
+      label: 'Correo',
+      value: this.profile.email,
+      href: `mailto:${this.profile.email}`,
+      external: false,
+    },
+    {
+      icon: 'bootstrapWhatsapp',
+      label: 'WhatsApp',
+      value: this.profile.phone,
+      href: this.profile.whatsappUrl,
+      external: true,
+    },
+    {
+      icon: 'bootstrapLinkedin',
+      label: 'LinkedIn',
+      value: 'Ver perfil',
+      href: this.profile.linkedinUrl,
+      external: true,
+    },
+  ];
+
   protected readonly form = inject(NonNullableFormBuilder).group({
     name: ['', [Validators.required, minText(3)]],
     email: ['', [Validators.required, Validators.email]],
