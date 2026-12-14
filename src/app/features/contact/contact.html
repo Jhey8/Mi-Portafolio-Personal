@@ -18,7 +18,7 @@
       <div>
         <h3 class="text-xl font-semibold">Hablemos</h3>
         <p class="mt-2 text-slate-300">
-          Escríbeme por el medio que prefieras o déjame un mensaje en el formulario.
+          ¿Prefieres escribir directo? Usa el medio que te quede más cómodo.
         </p>
       </div>
 
@@ -58,108 +58,256 @@
       [formGroup]="form"
       (ngSubmit)="submit()"
       novalidate
-      class="grid content-start gap-5 p-5 sm:grid-cols-2 sm:p-10"
+      class="flex flex-col p-5 sm:p-10"
+      aria-label="Escríbeme en tres pasos"
     >
-      <div>
-        <label for="name" class="mb-1.5 block text-sm font-medium">Nombre</label>
-        <input
-          id="name"
-          type="text"
-          formControlName="name"
-          autocomplete="name"
-          placeholder="Tu nombre"
-          class="field"
-          [attr.aria-invalid]="showError('name')"
-          [attr.aria-describedby]="showError('name') ? 'name-error' : null"
-        />
-        @if (showError('name')) {
-          <p id="name-error" class="mt-1.5 text-sm text-red-700 dark:text-red-400">
-            Escribe tu nombre (mínimo 3 caracteres).
+      @if (status() === 'sent') {
+        <div class="motion-safe:animate-rise my-auto py-6 text-center" role="status">
+          <span
+            class="mx-auto grid size-14 place-items-center rounded-full bg-green-50 text-green-700 dark:bg-green-500/10 dark:text-green-300"
+          >
+            <ng-icon name="lucideCircleCheck" size="1.8rem" aria-hidden="true" />
+          </span>
+          <h3 #stepTitle tabindex="-1" class="mt-4 text-xl font-semibold outline-none">
+            ¡Mensaje enviado!
+          </h3>
+          <p class="text-muted mt-2">
+            Gracias, {{ form.controls.name.value.split(' ')[0] }}. Te respondo a
+            <span class="text-ink font-medium">{{ form.controls.email.value }}</span> lo antes
+            posible.
           </p>
-        }
-      </div>
+          <button
+            type="button"
+            class="btn border-line mt-6 cursor-pointer [--btn-fill:var(--color-ink)] [--btn-text:var(--color-paper)]"
+            (click)="restart()"
+          >
+            Escribir otro mensaje
+          </button>
+        </div>
+      } @else {
+        <div class="flex items-center justify-between gap-4">
+          <p class="label-title">Paso {{ step() }} de 3</p>
+          <div class="flex gap-1.5" aria-hidden="true">
+            @for (n of [1, 2, 3]; track n) {
+              <span
+                class="h-1.5 w-8 rounded-full transition-colors duration-300"
+                [class]="n <= step() ? 'bg-accent' : 'bg-line'"
+              ></span>
+            }
+          </div>
+        </div>
 
-      <div>
-        <label for="email" class="mb-1.5 block text-sm font-medium">Correo</label>
-        <input
-          id="email"
-          type="email"
-          formControlName="email"
-          autocomplete="email"
-          placeholder="tu@correo.com"
-          class="field"
-          [attr.aria-invalid]="showError('email')"
-          [attr.aria-describedby]="showError('email') ? 'email-error' : null"
-        />
-        @if (showError('email')) {
-          <p id="email-error" class="mt-1.5 text-sm text-red-700 dark:text-red-400">
-            Ingresa un correo válido.
-          </p>
-        }
-      </div>
-
-      <div class="sm:col-span-2">
-        <label for="message" class="mb-1.5 block text-sm font-medium">Mensaje</label>
-        <textarea
-          id="message"
-          rows="5"
-          formControlName="message"
-          placeholder="Cuéntame sobre tu proyecto o tu negocio"
-          class="field resize-y"
-          [attr.aria-invalid]="showError('message')"
-          [attr.aria-describedby]="showError('message') ? 'message-error' : null"
-        ></textarea>
-        @if (showError('message')) {
-          <p id="message-error" class="mt-1.5 text-sm text-red-700 dark:text-red-400">
-            Cuéntame un poco más (mínimo 10 caracteres).
-          </p>
-        }
-      </div>
-
-      <input
-        type="text"
-        formControlName="honeypot"
-        class="hidden"
-        tabindex="-1"
-        autocomplete="off"
-        aria-hidden="true"
-      />
-
-      <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 sm:col-span-2">
-        <p class="text-muted flex items-center gap-2 text-sm">
-          <ng-icon name="lucideShieldCheck" class="shrink-0" aria-hidden="true" />
-          Uso tus datos solo para responder tu mensaje.
-        </p>
-        <button
-          type="submit"
-          class="btn border-ink bg-ink text-paper [--btn-fill:var(--color-accent)] [--btn-text:var(--color-on-accent)]"
-          [disabled]="status() === 'sending'"
-        >
-          <ng-icon name="lucideSend" aria-hidden="true" />
-          {{ status() === 'sending' ? 'Enviando…' : 'Enviar mensaje' }}
-        </button>
-      </div>
-
-      <div role="status" class="-mt-2 sm:col-span-2">
-        @switch (status()) {
-          @case ('sent') {
-            <p
-              class="flex items-center gap-2 rounded-xl bg-green-50 px-4 py-3 text-sm text-green-800 dark:bg-green-500/10 dark:text-green-300"
-            >
-              <ng-icon name="lucideCircleCheck" size="1.1rem" class="shrink-0" aria-hidden="true" />
-              Mensaje enviado. Gracias por escribir.
-            </p>
+        @switch (step()) {
+          @case (1) {
+            <div class="motion-safe:animate-rise mt-6">
+              <h3 #stepTitle tabindex="-1" class="text-xl font-semibold outline-none">
+                ¿En qué te puedo ayudar?
+              </h3>
+              <p class="text-muted mt-1 text-sm">Elige una opción y te dejo el mensaje escrito.</p>
+              <div class="mt-5 grid gap-3 sm:grid-cols-2">
+                @for (item of topics; track item.id) {
+                  <button
+                    type="button"
+                    class="group border-line bg-paper hover:border-accent flex cursor-pointer items-start gap-3 rounded-xl border p-4 text-left transition-[border-color,translate] hover:-translate-y-0.5"
+                    (click)="chooseTopic(item)"
+                  >
+                    <span
+                      class="bg-accent/8 text-accent group-hover:bg-accent group-hover:text-on-accent grid size-10 shrink-0 place-items-center rounded-lg transition-colors"
+                    >
+                      <ng-icon [name]="item.icon" size="1.2rem" aria-hidden="true" />
+                    </span>
+                    <span>
+                      <span class="block font-semibold">{{ item.title }}</span>
+                      <span class="text-muted block text-sm">{{ item.hint }}</span>
+                    </span>
+                  </button>
+                }
+              </div>
+            </div>
           }
-          @case ('error') {
-            <p
-              class="flex items-center gap-2 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800 dark:bg-red-500/10 dark:text-red-300"
-            >
-              <ng-icon name="lucideCircleAlert" size="1.1rem" class="shrink-0" aria-hidden="true" />
-              No se pudo enviar. Escríbeme a {{ profile.email }}.
-            </p>
+
+          @case (2) {
+            <div class="motion-safe:animate-rise mt-6">
+              <h3 #stepTitle tabindex="-1" class="text-xl font-semibold outline-none">
+                Tu mensaje
+              </h3>
+              <p class="text-muted mt-1 text-sm">
+                @if (topic()?.starter) {
+                  Ya está escrito. Agrega detalles si quieres, o continúa así.
+                } @else {
+                  Cuéntame en pocas palabras qué necesitas.
+                }
+              </p>
+              <label for="message" class="sr-only">Mensaje</label>
+              <textarea
+                id="message"
+                rows="5"
+                formControlName="message"
+                placeholder="Cuéntame qué necesitas"
+                class="field mt-4 resize-y"
+                [attr.aria-invalid]="showError('message')"
+                [attr.aria-describedby]="showError('message') ? 'message-error' : null"
+              ></textarea>
+              @if (showError('message')) {
+                <p id="message-error" class="mt-1.5 text-sm text-red-700 dark:text-red-400">
+                  Cuéntame un poco más (mínimo 10 caracteres).
+                </p>
+              }
+              <div class="mt-5 flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  class="text-muted hover:text-ink flex cursor-pointer items-center gap-2 text-sm font-medium"
+                  (click)="goTo(1)"
+                >
+                  <ng-icon name="lucideArrowLeft" aria-hidden="true" />Cambiar tema
+                </button>
+                <button
+                  type="button"
+                  class="btn border-ink bg-ink text-paper cursor-pointer [--btn-fill:var(--color-accent)] [--btn-text:var(--color-on-accent)]"
+                  (click)="continueToChannel()"
+                >
+                  Continuar<ng-icon name="lucideArrowRight" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          }
+
+          @case (3) {
+            <div class="motion-safe:animate-rise mt-6">
+              <h3 #stepTitle tabindex="-1" class="text-xl font-semibold outline-none">
+                ¿Cómo prefieres que te responda?
+              </h3>
+              <div class="mt-5 grid gap-3 sm:grid-cols-2">
+                <a
+                  class="group border-line bg-paper flex items-start gap-3 rounded-xl border p-4 transition-[border-color,translate] hover:-translate-y-0.5 hover:border-[#25d366]"
+                  [href]="whatsappHref()"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <span
+                    class="grid size-10 shrink-0 place-items-center rounded-lg bg-[#25d366]/12 text-[#1a9e4b] transition-colors group-hover:bg-[#25d366] group-hover:text-white dark:text-[#4ade80]"
+                  >
+                    <ng-icon name="bootstrapWhatsapp" size="1.2rem" aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span class="block font-semibold">WhatsApp</span>
+                    <span class="text-muted block text-sm"
+                      >Se abre el chat con tu mensaje listo</span
+                    >
+                  </span>
+                </a>
+                <button
+                  type="button"
+                  class="group border-line bg-paper hover:border-accent aria-pressed:border-accent flex cursor-pointer items-start gap-3 rounded-xl border p-4 text-left transition-[border-color,translate] hover:-translate-y-0.5"
+                  [attr.aria-pressed]="channel() === 'email'"
+                  (click)="channel.set('email')"
+                >
+                  <span
+                    class="bg-accent/8 text-accent group-hover:bg-accent group-hover:text-on-accent group-aria-pressed:bg-accent group-aria-pressed:text-on-accent grid size-10 shrink-0 place-items-center rounded-lg transition-colors"
+                  >
+                    <ng-icon name="lucideMail" size="1.2rem" aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span class="block font-semibold">Correo</span>
+                    <span class="text-muted block text-sm">Solo tu nombre y tu correo</span>
+                  </span>
+                </button>
+              </div>
+
+              @if (channel() === 'email') {
+                <div class="motion-safe:animate-rise mt-5 grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label for="name" class="mb-1.5 block text-sm font-medium">Nombre</label>
+                    <input
+                      id="name"
+                      type="text"
+                      formControlName="name"
+                      autocomplete="name"
+                      placeholder="Tu nombre"
+                      class="field"
+                      [attr.aria-invalid]="showError('name')"
+                      [attr.aria-describedby]="showError('name') ? 'name-error' : null"
+                    />
+                    @if (showError('name')) {
+                      <p id="name-error" class="mt-1.5 text-sm text-red-700 dark:text-red-400">
+                        Escribe tu nombre (mínimo 3 caracteres).
+                      </p>
+                    }
+                  </div>
+                  <div>
+                    <label for="email" class="mb-1.5 block text-sm font-medium">Correo</label>
+                    <input
+                      id="email"
+                      type="email"
+                      formControlName="email"
+                      autocomplete="email"
+                      placeholder="tu@correo.com"
+                      class="field"
+                      [attr.aria-invalid]="showError('email')"
+                      [attr.aria-describedby]="showError('email') ? 'email-error' : null"
+                    />
+                    @if (showError('email')) {
+                      <p id="email-error" class="mt-1.5 text-sm text-red-700 dark:text-red-400">
+                        Ingresa un correo válido.
+                      </p>
+                    }
+                  </div>
+                  <input
+                    type="text"
+                    formControlName="honeypot"
+                    class="hidden"
+                    tabindex="-1"
+                    autocomplete="off"
+                    aria-hidden="true"
+                  />
+                </div>
+              }
+
+              <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+                <button
+                  type="button"
+                  class="text-muted hover:text-ink flex cursor-pointer items-center gap-2 text-sm font-medium"
+                  (click)="goTo(2)"
+                >
+                  <ng-icon name="lucideArrowLeft" aria-hidden="true" />Editar mensaje
+                </button>
+                @if (channel() === 'email') {
+                  <button
+                    type="submit"
+                    class="btn border-ink bg-ink text-paper cursor-pointer [--btn-fill:var(--color-accent)] [--btn-text:var(--color-on-accent)]"
+                    [disabled]="status() === 'sending'"
+                  >
+                    <ng-icon name="lucideSend" aria-hidden="true" />
+                    {{ status() === 'sending' ? 'Enviando…' : 'Enviar mensaje' }}
+                  </button>
+                }
+              </div>
+
+              @if (channel() === 'email') {
+                <p class="text-muted mt-4 flex items-center gap-2 text-sm">
+                  <ng-icon name="lucideShieldCheck" class="shrink-0" aria-hidden="true" />
+                  Uso tus datos solo para responder tu mensaje.
+                </p>
+              }
+              <div role="status">
+                @if (status() === 'error') {
+                  <p
+                    class="mt-4 flex items-center gap-2 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800 dark:bg-red-500/10 dark:text-red-300"
+                  >
+                    <ng-icon
+                      name="lucideCircleAlert"
+                      size="1.1rem"
+                      class="shrink-0"
+                      aria-hidden="true"
+                    />
+                    No se pudo enviar. Prueba por WhatsApp o escríbeme a {{ profile.email }}.
+                  </p>
+                }
+              </div>
+            </div>
           }
         }
-      </div>
+      }
     </form>
   </div>
 </section>

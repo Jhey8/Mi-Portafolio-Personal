@@ -1,4 +1,5 @@
 import {
+  ContactTopic,
   NavLink,
   Profile,
   SideProject,
@@ -244,5 +245,37 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
       { icon: 'tablerBrandVscode', text: 'VS Code', color: '#007acc' },
       { icon: 'simpleFigma', text: 'Figma', color: '#f24e1e' },
     ],
+  },
+];
+
+export const CONTACT_TOPICS: readonly ContactTopic[] = [
+  {
+    id: 'demo',
+    icon: 'lucideMonitorPlay',
+    title: 'Ver una demo',
+    hint: 'Del sistema de inventario y ventas',
+    starter:
+      'Hola Jheymy, me interesa ver una demo del sistema de inventario y ventas para mi negocio.',
+  },
+  {
+    id: 'proyecto',
+    icon: 'lucideCode',
+    title: 'Un proyecto web',
+    hint: 'Una web o un sistema para tu negocio',
+    starter: 'Hola Jheymy, tengo un proyecto web en mente y me gustaría contarte la idea.',
+  },
+  {
+    id: 'trabajo',
+    icon: 'lucideBriefcase',
+    title: 'Trabajo o colaboración',
+    hint: 'Una oferta o un proyecto en equipo',
+    starter: 'Hola Jheymy, quiero hablarte de una oportunidad de trabajo o colaboración.',
+  },
+  {
+    id: 'otro',
+    icon: 'lucideMessageCircle',
+    title: 'Otra cosa',
+    hint: 'Cuéntame lo que necesites',
+    starter: '',
   },
 ];

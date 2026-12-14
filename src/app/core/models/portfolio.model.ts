@@ -103,8 +103,19 @@ export interface SideProject {
   collaborators: readonly Collaborator[];
 }
 
+/** Tema que se elige en el primer paso del contacto; `starter` es el mensaje inicial. */
+export interface ContactTopic {
+  id: string;
+  icon: string;
+  title: string;
+  hint: string;
+  starter: string;
+}
+
 export interface ContactMessage {
   name: string;
   email: string;
   message: string;
+  /** Tema elegido; va en el asunto del correo. */
+  topic?: string;
 }
