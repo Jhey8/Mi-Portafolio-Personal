@@ -168,8 +168,41 @@ export const SIDE_PROJECTS: readonly SideProject[] = [
       phone('img/gym/resumen-oscuro.webp', 'Resumen en tema oscuro'),
     ],
     cover: [4, 0, 3],
-    // Pendiente: nombre, foto (en public/img/colaboradores/) y enlaces de cada colaborador.
-    collaborators: [],
+    collaborators: [
+      {
+        name: 'Fabricio Urrutia Bernuy',
+        role: 'Ing. Sistemas e Informática',
+        photo: 'img/colaboradores/fabricio-urrutia.webp',
+        links: [
+          { type: 'linkedin', url: 'https://www.linkedin.com/in/fabriciourrutia2504' },
+          { type: 'github', url: 'https://github.com/Fabricio-12-style' },
+          { type: 'instagram', url: 'https://www.instagram.com/ub.fabri/' },
+        ],
+      },
+      {
+        name: 'Gabriel Roque Rivera',
+        role: 'Ing. Sistemas e Informática',
+        photo: 'img/colaboradores/gabriel-roque.webp',
+        links: [
+          { type: 'linkedin', url: 'https://www.linkedin.com/in/gabriel-roque-003961321' },
+          { type: 'github', url: 'https://github.com/Gabitoo04' },
+          { type: 'instagram', url: 'https://www.instagram.com/gabrielroque04' },
+        ],
+      },
+      {
+        name: 'Fernando Diaz Paredes',
+        role: 'Ing. Sistemas e Informática',
+        photo: 'img/colaboradores/fernando-diaz.webp',
+        links: [
+          {
+            type: 'linkedin',
+            url: 'https://www.linkedin.com/in/fernando-karlo-d%C3%ADaz-paredes-0866b2292/',
+          },
+          { type: 'github', url: 'https://github.com/NandOwO' },
+          { type: 'instagram', url: 'https://www.instagram.com/ferdiazparedes' },
+        ],
+      },
+    ],
   },
 ];
 

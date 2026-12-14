@@ -47,7 +47,14 @@ const AVATAR_COLORS = ['#c7d2fe', '#bae6fd', '#fecaca', '#fde68a', '#bbf7d0'];
             (click)="toggle(i)"
           >
             @if (person.photo) {
-              <img [src]="person.photo" alt="" class="size-full object-cover" />
+              <img
+                [src]="person.photo"
+                alt=""
+                width="48"
+                height="48"
+                loading="lazy"
+                class="size-full object-cover"
+              />
             } @else {
               {{ initials(person.name) }}
             }
@@ -63,6 +70,9 @@ const AVATAR_COLORS = ['#c7d2fe', '#bae6fd', '#fecaca', '#fde68a', '#bbf7d0'];
               class="bg-night on-night rounded-xl px-3 py-2 text-center whitespace-nowrap text-white shadow-lg"
             >
               <p class="text-sm font-semibold">{{ person.name }}</p>
+              @if (person.role) {
+                <p class="text-xs text-slate-300">{{ person.role }}</p>
+              }
               @if (person.links.length) {
                 <ul class="mt-1 flex justify-center gap-1">
                   @for (link of person.links; track link.url) {

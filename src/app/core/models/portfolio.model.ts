@@ -78,6 +78,8 @@ export interface PersonLink {
 /** Persona que participó en un proyecto. Sin `photo` se muestran sus iniciales. */
 export interface Collaborator {
   name: string;
+  /** Carrera o rol, debajo del nombre. */
+  role?: string;
   photo?: string;
   links: readonly PersonLink[];
 }
