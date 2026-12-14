@@ -76,7 +76,7 @@ export const SYSTEM: SystemProduct = {
       icon: 'lucideLayoutDashboard',
       title: 'Panel',
       features: [
-        'Ventas del día y del mes, clientes frecuentes, productos y categorías mas vendidas, y cuentas por cobrar.',
+        'Ventas del día y del mes, clientes frecuentes, productos y categorías más vendidas, y cuentas por cobrar.',
         'Alertas de productos agotados, con stock bajo o por vencer.',
         'Pedidos web pendientes de confirmar.',
         'Reportes de ventas, utilidad, movimientos y reabastecimiento.',

@@ -16,61 +16,96 @@
   </div>
 
   <!--
-    En pantallas grandes las capturas van a la izquierda y los módulos a la derecha, así la
-    sección queda más baja y abajo hay lugar para un video más adelante.
+    Primero las capturas en grande. Con el botón, en pantallas grandes la composición se corre
+    a la izquierda y los módulos entran por la derecha (en teléfonos aparecen debajo). Así abajo
+    queda lugar para un video más adelante.
   -->
-  <div class="mt-12 grid items-center gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-12">
-    <app-devices class="block" />
-
-    <div appReveal>
-      <p class="label-title mb-3 text-center lg:text-left">Módulos del sistema</p>
-      <div role="tablist" aria-label="Módulos del sistema" class="grid grid-cols-2 gap-2">
-        @for (module of system.modules; track module.id; let i = $index) {
-          <button
-            #tab
-            type="button"
-            role="tab"
-            [id]="'tab-' + module.id"
-            [attr.aria-controls]="'panel-' + module.id"
-            [attr.aria-selected]="selected() === i"
-            [tabindex]="selected() === i ? 0 : -1"
-            (click)="selected.set(i)"
-            (keydown)="onKeydown($event)"
-            class="btn border-line aria-selected:border-night aria-selected:bg-night bg-surface cursor-pointer justify-start px-3 [--btn-fill:var(--color-night)] [--btn-text:var(--color-white)] aria-selected:text-white sm:px-4 dark:[--btn-fill:var(--color-white)] dark:[--btn-text:var(--color-night)] dark:aria-selected:border-white dark:aria-selected:bg-white dark:aria-selected:text-night"
-          >
-            <ng-icon [name]="module.icon" size="1.1rem" class="shrink-0" aria-hidden="true" />
-            {{ module.title }}
-          </button>
-        }
+  <div
+    class="@container mt-12 transition-[grid-template-columns,column-gap] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none lg:grid lg:items-center"
+    [class]="
+      open()
+        ? 'lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-x-12'
+        : 'lg:grid-cols-[minmax(0,1fr)_minmax(0,0fr)] lg:gap-x-0'
+    "
+  >
+    <div>
+      <app-devices class="block" />
+      <div class="mt-6 flex justify-center">
+        <button
+          type="button"
+          class="btn border-ink bg-ink text-paper cursor-pointer [--btn-fill:var(--color-accent)] [--btn-text:var(--color-on-accent)]"
+          aria-controls="modulos"
+          [attr.aria-expanded]="open()"
+          (click)="toggle()"
+        >
+          <ng-icon
+            [name]="open() ? 'lucideX' : 'lucideLayoutGrid'"
+            size="1.1rem"
+            aria-hidden="true"
+          />
+          {{ open() ? 'Ocultar módulos' : 'Ver qué incluye el sistema' }}
+        </button>
       </div>
+    </div>
 
-      <!--
-        Todos los paneles ocupan la misma celda y los demás quedan invisibles (también para
-        los lectores de pantalla): el alto no salta al cambiar de módulo.
+    <!-- El ancho interior es el final desde el inicio: el texto no se reacomoda al animar. -->
+    <div
+      id="modulos"
+      class="transition-[opacity,visibility] duration-500 motion-reduce:transition-none lg:-m-1 lg:overflow-hidden lg:p-1"
+      [class]="open() ? 'mt-10 opacity-100 delay-300 lg:mt-0' : 'invisible opacity-0 max-lg:hidden'"
+    >
+      <div class="lg:w-[calc((100cqw-3rem)*2/5-0.5rem)]">
+        <p class="label-title mb-3 text-center lg:text-left">Módulos del sistema</p>
+        <div role="tablist" aria-label="Módulos del sistema" class="grid grid-cols-2 gap-2">
+          @for (module of system.modules; track module.id; let i = $index) {
+            <button
+              #tab
+              type="button"
+              role="tab"
+              [id]="'tab-' + module.id"
+              [attr.aria-controls]="'panel-' + module.id"
+              [attr.aria-selected]="selected() === i"
+              [tabindex]="selected() === i ? 0 : -1"
+              (click)="selected.set(i)"
+              (keydown)="onKeydown($event)"
+              class="btn border-line aria-selected:border-night aria-selected:bg-night bg-surface cursor-pointer justify-start px-3 [--btn-fill:var(--color-night)] [--btn-text:var(--color-white)] aria-selected:text-white sm:px-4 dark:[--btn-fill:var(--color-white)] dark:[--btn-text:var(--color-night)] dark:aria-selected:border-white dark:aria-selected:bg-white dark:aria-selected:text-night"
+            >
+              <ng-icon [name]="module.icon" size="1.1rem" class="shrink-0" aria-hidden="true" />
+              {{ module.title }}
+            </button>
+          }
+        </div>
+
+        <!--
+        En pantallas grandes todos los paneles ocupan la misma celda y los demás quedan
+        invisibles (también para los lectores de pantalla): el alto no salta al cambiar de
+        módulo. En teléfonos solo está el elegido, para no dejar espacio vacío.
       -->
-      <div class="mt-4 grid">
-        @for (module of system.modules; track module.id; let i = $index) {
-          <div
-            role="tabpanel"
-            [id]="'panel-' + module.id"
-            [attr.aria-labelledby]="'tab-' + module.id"
-            [class.invisible]="selected() !== i"
-            class="border-line bg-surface [grid-area:1/1] rounded-2xl border px-5 py-2"
-          >
-            <ul class="divide-line divide-y">
-              @for (feature of module.features; track feature) {
-                <li class="flex items-start gap-3 py-3">
-                  <ng-icon
-                    name="lucideCheck"
-                    class="text-accent! mt-1 shrink-0"
-                    aria-hidden="true"
-                  />
-                  {{ feature }}
-                </li>
-              }
-            </ul>
-          </div>
-        }
+        <div class="mt-4 grid">
+          @for (module of system.modules; track module.id; let i = $index) {
+            <div
+              role="tabpanel"
+              [id]="'panel-' + module.id"
+              [attr.aria-labelledby]="'tab-' + module.id"
+              [class.invisible]="selected() !== i"
+              [class.max-lg:hidden]="selected() !== i"
+              class="border-line bg-surface [grid-area:1/1] rounded-2xl border px-5 py-2"
+            >
+              <ul class="divide-line divide-y">
+                @for (feature of module.features; track feature) {
+                  <li class="flex items-start gap-3 py-3">
+                    <ng-icon
+                      name="lucideCheck"
+                      class="text-accent! mt-1 shrink-0"
+                      aria-hidden="true"
+                    />
+                    {{ feature }}
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
       </div>
     </div>
   </div>
