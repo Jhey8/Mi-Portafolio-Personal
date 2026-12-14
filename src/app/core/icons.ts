@@ -20,6 +20,8 @@ export const ICONS = {
   lucideBoxes: lucide.lucideBoxes,
   lucideCalendarDays: lucide.lucideCalendarDays,
   lucideCheck: lucide.lucideCheck,
+  lucideChevronLeft: lucide.lucideChevronLeft,
+  lucideChevronRight: lucide.lucideChevronRight,
   lucideCircleAlert: lucide.lucideCircleAlert,
   lucideCircleCheck: lucide.lucideCircleCheck,
   lucideCpu: lucide.lucideCpu,

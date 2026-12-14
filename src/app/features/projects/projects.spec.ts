@@ -4,7 +4,7 @@ import { ICONS } from '../../core/icons';
 import { Projects } from './projects';
 
 describe('Projects', () => {
-  it('abre los detalles del proyecto y amplía una de sus pantallas', async () => {
+  it('abre los detalles y recorre las pantallas con flechas y miniaturas', async () => {
     // jsdom no implementa los métodos del diálogo nativo.
     const showModal = vi.fn();
     HTMLDialogElement.prototype.showModal = showModal;
@@ -12,10 +12,13 @@ describe('Projects', () => {
     const fixture = TestBed.createComponent(Projects);
     await fixture.whenStable();
     const root: HTMLElement = fixture.nativeElement;
+    const current = () => root.querySelector('app-project-details dialog img')?.getAttribute('src');
+    const click = async (selector: string) => {
+      root.querySelector<HTMLButtonElement>(selector)!.click();
+      await fixture.whenStable();
+    };
 
     expect(root.querySelector('article h3')?.textContent).toContain('Gym Tracker');
-    expect(root.querySelector('a[href="https://gymtracker.jheybm.online"]')).not.toBeNull();
-
     const verDetalles = [...root.querySelectorAll<HTMLButtonElement>('article button')].find(
       (button) => button.textContent?.includes('Ver detalles'),
     );
@@ -23,14 +26,19 @@ describe('Projects', () => {
     await fixture.whenStable();
 
     expect(showModal).toHaveBeenCalledTimes(1);
-    expect(root.querySelectorAll('[aria-label="Pantallas de Gym Tracker"] li')).toHaveLength(7);
+    expect(document.documentElement.classList).toContain('overflow-hidden');
+    expect(root.querySelectorAll('[aria-label="Pantallas de Gym Tracker"] button')).toHaveLength(7);
+    expect(current()).toBe('img/gym/resumen.webp');
 
-    root.querySelector<HTMLButtonElement>('[aria-label="Ampliar: Logros"]')!.click();
-    await fixture.whenStable();
+    await click('[aria-label="Ver pantalla: Logros"]');
+    expect(current()).toBe('img/gym/logros.webp');
 
-    expect(showModal).toHaveBeenCalledTimes(2);
-    expect(root.querySelector('app-image-zoom dialog img')?.getAttribute('src')).toBe(
-      'img/gym/logros.webp',
-    );
+    // Desde la primera, "anterior" vuelve a la última.
+    await click('[aria-label="Ver pantalla: Resumen"]');
+    await click('[aria-label="Pantalla anterior"]');
+    expect(current()).toBe('img/gym/resumen-oscuro.webp');
+
+    root.querySelector('app-project-details dialog')!.dispatchEvent(new Event('close'));
+    expect(document.documentElement.classList).not.toContain('overflow-hidden');
   });
 });
