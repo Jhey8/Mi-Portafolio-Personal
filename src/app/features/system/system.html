@@ -7,24 +7,12 @@
       {{ system.name }}
     </h2>
     <p class="text-muted mt-4 text-lg">{{ system.description }}</p>
-    <ul aria-label="Tecnologías del sistema" class="mt-6 flex flex-wrap justify-center gap-2">
-      @for (technology of system.technologies; track technology.text) {
-        <li
-          [style.--brand]="technology.color"
-          class="flex items-center gap-2 rounded-lg border border-(--brand)/20 bg-(--brand)/8 py-1.5 pr-3 pl-2 text-sm font-medium"
-        >
-          <span class="grid size-6 place-items-center rounded-md bg-white shadow-sm">
-            <ng-icon
-              [name]="technology.icon"
-              class="text-(--brand)!"
-              size="0.95rem"
-              aria-hidden="true"
-            />
-          </span>
-          {{ technology.text }}
-        </li>
-      }
-    </ul>
+    <app-tech-list
+      class="mt-6 block"
+      label="Tecnologías del sistema"
+      align="justify-center"
+      [technologies]="system.technologies"
+    />
   </div>
 
   <app-devices />

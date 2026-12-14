@@ -1,4 +1,10 @@
-import { NavLink, Profile, SkillGroup, SystemProduct } from '../models/portfolio.model';
+import {
+  NavLink,
+  Profile,
+  SideProject,
+  SkillGroup,
+  SystemProduct,
+} from '../models/portfolio.model';
 
 export const NAV_LINKS: readonly NavLink[] = [
   { id: 'inicio', label: 'Sobre mí', icon: 'lucideUser' },
@@ -113,6 +119,60 @@ export const SYSTEM: SystemProduct = {
   ],
 };
 
+const phone = (src: string, label: string) => ({ src, label, width: 800, height: 1644 });
+
+export const SIDE_PROJECTS: readonly SideProject[] = [
+  {
+    id: 'gym-tracker',
+    name: 'Gym Tracker',
+    kind: 'Proyecto en equipo',
+    description:
+      'Aplicación web para registrar entrenamientos y seguir el progreso. Cada persona tiene su cuenta, y se instala en el teléfono como una app.',
+    url: 'https://gymtracker.jheybm.online',
+    technologies: [
+      { icon: 'simpleAstro', text: 'Astro', color: '#bc52ee' },
+      { icon: 'simpleReact', text: 'React', color: '#0e84ad' },
+      { icon: 'simpleTailwindcss', text: 'Tailwind CSS', color: '#0891b2' },
+      { icon: 'simplePrisma', text: 'Prisma', color: '#2d3748' },
+      { icon: 'tablerBrandMysql', text: 'MySQL', color: '#00758f' },
+      { icon: 'simpleBetterauth', text: 'Better Auth', color: '#17191c' },
+      { icon: 'simpleZod', text: 'Zod', color: '#3e67b1' },
+      { icon: 'simpleCloudinary', text: 'Cloudinary', color: '#3448c5' },
+    ],
+    features: [
+      {
+        icon: 'lucideCalendarDays',
+        text: 'Rutina para cada día de la semana, armada a mano, con plantillas o con un asistente.',
+      },
+      { icon: 'lucideTimer', text: 'Registro de series con cronómetro de descanso.' },
+      {
+        icon: 'lucideDumbbell',
+        text: 'Catálogo de 1324 ejercicios con imagen y animación de la técnica.',
+      },
+      {
+        icon: 'lucideTrendingUp',
+        text: 'Récords, 1RM estimado y gráficas de progreso por ejercicio.',
+      },
+      { icon: 'lucideTrophy', text: 'Logros, rangos de fuerza, calendario y mapa muscular.' },
+      { icon: 'lucideRuler', text: 'Peso y medidas corporales con su historial.' },
+      { icon: 'lucideShare2', text: 'Compartir la rutina por enlace o como imagen.' },
+      { icon: 'lucideSmartphone', text: 'Se instala en el teléfono y funciona sin conexión.' },
+    ],
+    screens: [
+      phone('img/gym/resumen.webp', 'Resumen'),
+      phone('img/gym/dia.webp', 'Rutina del día'),
+      phone('img/gym/serie.webp', 'Registrar serie'),
+      phone('img/gym/progreso.webp', 'Progreso'),
+      phone('img/gym/logros.webp', 'Logros'),
+      phone('img/gym/calendario.webp', 'Calendario'),
+      phone('img/gym/resumen-oscuro.webp', 'Resumen en tema oscuro'),
+    ],
+    cover: [4, 0, 3],
+    // Pendiente: nombre, foto (en public/img/colaboradores/) y enlaces de cada colaborador.
+    collaborators: [],
+  },
+];
+
 export const SKILL_GROUPS: readonly SkillGroup[] = [
   {
     title: 'Backend',
@@ -122,6 +182,7 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
       { icon: 'faBrandJava', text: 'Java', color: '#c85f00' },
       { icon: 'tablerBrandMysql', text: 'MySQL', color: '#31688f' },
       { icon: 'simplePostgresql', text: 'PostgreSQL', color: '#336791' },
+      { icon: 'simplePrisma', text: 'Prisma', color: '#2d3748' },
     ],
   },
   {
@@ -130,6 +191,7 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
     skills: [
       { icon: 'simpleAngular', text: 'Angular', color: '#dd0031' },
       { icon: 'simpleReact', text: 'React', color: '#0e84ad' },
+      { icon: 'simpleAstro', text: 'Astro', color: '#bc52ee' },
       { icon: 'simpleTypescript', text: 'TypeScript', color: '#3178c6' },
       { icon: 'simpleJavascript', text: 'JavaScript', color: '#a16207' },
       { icon: 'simpleTailwindcss', text: 'Tailwind CSS', color: '#0891b2' },

@@ -59,6 +59,45 @@ export interface SkillGroup {
   skills: readonly Skill[];
 }
 
+/** Imagen que se puede ampliar en un diálogo. */
+export interface ZoomImage {
+  src: string;
+  label: string;
+}
+
+export interface Screenshot extends ZoomImage {
+  width: number;
+  height: number;
+}
+
+export interface PersonLink {
+  type: 'github' | 'linkedin' | 'web' | 'instagram';
+  url: string;
+}
+
+/** Persona que participó en un proyecto. Sin `photo` se muestran sus iniciales. */
+export interface Collaborator {
+  name: string;
+  photo?: string;
+  links: readonly PersonLink[];
+}
+
+/** Proyecto personal: tarjeta en "Otros proyectos" con sus detalles en un diálogo. */
+export interface SideProject {
+  id: string;
+  name: string;
+  kind: string;
+  description: string;
+  url: string;
+  technologies: readonly Skill[];
+  features: readonly IconText[];
+  screens: readonly Screenshot[];
+  /** Posiciones en `screens` de las tres pantallas de la portada: izquierda, centro, derecha. */
+  cover: readonly [number, number, number];
+  /** Quienes trabajaron en el proyecto además de mí; vacío si lo hice solo. */
+  collaborators: readonly Collaborator[];
+}
+
 export interface ContactMessage {
   name: string;
   email: string;

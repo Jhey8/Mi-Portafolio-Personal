@@ -1,0 +1,95 @@
+<dialog
+  #dialog
+  aria-labelledby="detalle-titulo"
+  class="m-auto max-h-[92svh] w-[min(94vw,56rem)] overflow-y-auto overscroll-contain rounded-3xl bg-white p-0 text-ink backdrop:bg-slate-950/80"
+  (click)="onDialogClick($event)"
+>
+  @if (project(); as project) {
+    <div class="relative p-6 sm:p-10">
+      <button
+        type="button"
+        class="border-line absolute top-4 right-4 grid size-10 cursor-pointer place-items-center rounded-full border bg-white transition-colors hover:bg-slate-100 sm:top-6 sm:right-6"
+        aria-label="Cerrar"
+        (click)="close()"
+      >
+        <ng-icon name="lucideX" size="1.2rem" aria-hidden="true" />
+      </button>
+
+      <p class="text-accent text-sm font-semibold tracking-wide uppercase">{{ project.kind }}</p>
+      <h2 id="detalle-titulo" class="mt-1 pr-12 text-2xl font-semibold tracking-tight sm:text-3xl">
+        {{ project.name }}
+      </h2>
+      <p class="text-muted mt-3">{{ project.description }}</p>
+      <app-tech-list
+        class="mt-5 block"
+        [label]="'Tecnologías de ' + project.name"
+        [technologies]="project.technologies"
+      />
+
+      @if (project.collaborators.length) {
+        <h3 class="mt-8 font-semibold">Equipo</h3>
+        <app-collaborators
+          class="mt-4 block"
+          [people]="project.collaborators"
+          [project]="project.name"
+        />
+      }
+
+      <h3 class="mt-8 font-semibold">Qué hace</h3>
+      <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+        @for (feature of project.features; track feature.text) {
+          <li class="flex items-start gap-3">
+            <span
+              class="bg-accent/8 text-accent grid size-8 shrink-0 place-items-center rounded-lg"
+            >
+              <ng-icon [name]="feature.icon" size="1.05rem" aria-hidden="true" />
+            </span>
+            <span class="pt-1 text-sm">{{ feature.text }}</span>
+          </li>
+        }
+      </ul>
+
+      <h3 class="mt-8 font-semibold">Pantallas</h3>
+      <ul
+        [attr.aria-label]="'Pantallas de ' + project.name"
+        class="-mx-6 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:thin] sm:-mx-10 sm:px-10"
+      >
+        @for (screen of project.screens; track screen.src) {
+          <li class="w-36 shrink-0 snap-start sm:w-40">
+            <button
+              type="button"
+              class="block w-full cursor-zoom-in transition-transform duration-300 hover:-translate-y-1"
+              [attr.aria-label]="'Ampliar: ' + screen.label"
+              (click)="imageZoom().open(screen)"
+            >
+              <img
+                [ngSrc]="screen.src"
+                [width]="screen.width"
+                [height]="screen.height"
+                [alt]="screen.label"
+                class="h-auto w-full drop-shadow-lg"
+              />
+            </button>
+            <p class="text-muted mt-2 text-center text-xs">{{ screen.label }}</p>
+          </li>
+        }
+      </ul>
+      <p class="text-muted flex items-center justify-center gap-2 text-sm">
+        <ng-icon name="lucideZoomIn" aria-hidden="true" />Desliza y toca una pantalla para ampliarla
+      </p>
+
+      <div class="mt-8 flex justify-end">
+        <a
+          class="btn border-ink bg-ink text-white [--btn-fill:var(--color-accent)] [--btn-text:var(--color-white)]"
+          [href]="project.url"
+          target="_blank"
+          rel="noopener"
+        >
+          <ng-icon name="lucideExternalLink" size="1.1rem" aria-hidden="true" />Abrir la app
+        </a>
+      </div>
+    </div>
+  }
+</dialog>
+
+<app-image-zoom />

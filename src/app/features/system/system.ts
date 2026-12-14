@@ -8,12 +8,13 @@ import {
 } from '@angular/core';
 import { NgIcon } from '@ng-icons/core';
 import { Reveal } from '../../shared/reveal';
+import { TechList } from '../../shared/tech-list';
 import { Devices } from './devices/devices';
 import { PortfolioService } from '../../core/services/portfolio.service';
 
 @Component({
   selector: 'app-system',
-  imports: [Devices, NgIcon, Reveal],
+  imports: [Devices, NgIcon, Reveal, TechList],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './system.html',
 })
