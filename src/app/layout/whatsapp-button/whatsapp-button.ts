@@ -19,7 +19,7 @@ import { ScrollSpyService } from '../../core/services/scroll-spy.service';
       [class.translate-y-4]="hidden()"
       [attr.aria-hidden]="hidden() || null"
       [attr.tabindex]="hidden() ? -1 : null"
-      class="fixed right-4 bottom-4 z-40 grid size-14 place-items-center rounded-full bg-[#25d366] text-white shadow-lg shadow-black/25 transition-[opacity,translate,scale,visibility] duration-300 hover:scale-110"
+      class="fixed right-4 bottom-4 z-40 grid size-14 place-items-center rounded-xl bg-[#25d366] text-white shadow-lg shadow-black/25 transition-[opacity,translate,scale,visibility] duration-300 hover:scale-110"
     >
       <ng-icon name="bootstrapWhatsapp" size="1.7rem" aria-hidden="true" />
     </a>

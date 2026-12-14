@@ -1,11 +1,16 @@
 import { DestroyRef, Directive, ElementRef, afterNextRender, inject, input } from '@angular/core';
 
-export type RevealFrom = 'up' | 'left' | 'right';
+export type RevealFrom = 'up' | 'left' | 'right' | 'zoom' | 'fan-left' | 'fan-right';
 
 const HIDDEN: Record<RevealFrom, string[]> = {
   up: ['opacity-0', 'translate-y-8'],
   left: ['opacity-0', '-translate-x-8'],
   right: ['opacity-0', 'translate-x-8'],
+  // Sube y crece: para la pieza principal de una composición.
+  zoom: ['opacity-0', 'translate-y-12', 'scale-90'],
+  // Sale desde detrás de la pieza central y se abre hacia su lado, enderezada al principio.
+  'fan-left': ['opacity-0', 'translate-x-1/2', 'rotate-0!'],
+  'fan-right': ['opacity-0', '-translate-x-1/2', 'rotate-0!'],
 };
 
 /**
@@ -32,7 +37,11 @@ export class Reveal {
       const observer = new IntersectionObserver(
         ([entry]) => {
           if (!entry.isIntersecting) return;
-          element.classList.add('transition-[opacity,translate]', 'duration-700', 'ease-out');
+          element.classList.add(
+            'transition-[opacity,translate,scale,rotate]',
+            'duration-700',
+            'ease-out',
+          );
           element.classList.remove(...hidden);
           observer.disconnect();
         },

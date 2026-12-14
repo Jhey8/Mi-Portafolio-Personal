@@ -33,7 +33,7 @@
         [tabindex]="selected() === i ? 0 : -1"
         (click)="selected.set(i)"
         (keydown)="onKeydown($event)"
-        class="btn border-line aria-selected:border-night aria-selected:bg-night cursor-pointer bg-white [--btn-fill:var(--color-night)] [--btn-text:var(--color-white)] aria-selected:text-white"
+        class="btn border-line aria-selected:border-night aria-selected:bg-night cursor-pointer bg-surface [--btn-fill:var(--color-night)] [--btn-text:var(--color-white)] aria-selected:text-white dark:[--btn-fill:var(--color-white)] dark:[--btn-text:var(--color-night)] dark:aria-selected:border-white dark:aria-selected:bg-white dark:aria-selected:text-night"
       >
         <ng-icon [name]="module.icon" size="1.1rem" aria-hidden="true" />
         {{ module.title }}
@@ -51,7 +51,7 @@
     >
       <ul class="mx-auto grid max-w-4xl gap-3 sm:grid-cols-2">
         @for (feature of module.features; track feature) {
-          <li class="border-line flex items-start gap-3 rounded-xl border bg-white p-4">
+          <li class="border-line flex items-start gap-3 rounded-xl border bg-surface p-4">
             <ng-icon name="lucideCheck" class="text-accent! mt-1 shrink-0" aria-hidden="true" />
             {{ feature }}
           </li>
@@ -61,7 +61,7 @@
   }
 
   <div
-    class="bg-night on-night mt-14 flex flex-wrap items-center justify-between gap-6 rounded-2xl p-8 text-white"
+    class="bg-night on-night mt-14 flex flex-wrap dark:ring-1 dark:ring-white/10 items-center justify-between gap-6 rounded-2xl p-8 text-white"
   >
     <div>
       <h3 class="text-xl font-semibold">¿Quieres verlo funcionando?</h3>

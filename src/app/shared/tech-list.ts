@@ -14,7 +14,7 @@ import { Skill } from '../core/models/portfolio.model';
           [style.--brand]="technology.color"
           class="flex items-center gap-2 rounded-lg border border-(--brand)/20 bg-(--brand)/8 py-1.5 pr-3 pl-2 text-sm font-medium"
         >
-          <span class="grid size-6 place-items-center rounded-md bg-white shadow-sm">
+          <span class="grid size-6 place-items-center rounded-md bg-white shadow-sm dark:bg-slate-200">
             <ng-icon
               [name]="technology.icon"
               class="text-(--brand)!"
@@ -27,7 +27,7 @@ import { Skill } from '../core/models/portfolio.model';
       }
       @if (hidden() > 0) {
         <li
-          class="border-line text-muted flex items-center rounded-lg border bg-white px-3 py-1.5 text-sm font-medium"
+          class="border-line text-muted flex items-center rounded-lg border bg-surface px-3 py-1.5 text-sm font-medium"
           [title]="hiddenNames()"
         >
           +{{ hidden() }} más<span class="sr-only">: {{ hiddenNames() }}</span>

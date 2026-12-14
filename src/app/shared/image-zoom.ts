@@ -17,7 +17,7 @@ import { ZoomImage } from '../core/models/portfolio.model';
       <div class="pointer-events-none flex flex-col items-center gap-3">
         <button
           type="button"
-          class="bg-night pointer-events-auto grid size-11 cursor-pointer place-items-center self-end rounded-full border border-white/30 text-white"
+          class="bg-night pointer-events-auto grid size-11 cursor-pointer place-items-center self-end rounded-lg border border-white/30 text-white"
           aria-label="Cerrar"
           (click)="close()"
         >

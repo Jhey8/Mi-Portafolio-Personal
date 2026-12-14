@@ -12,12 +12,9 @@
 
   <div
     appReveal
-    class="border-line mx-auto grid max-w-5xl overflow-hidden rounded-3xl border bg-white lg:grid-cols-[2fr_3fr]"
+    class="border-line mx-auto grid max-w-5xl overflow-hidden rounded-3xl border bg-surface lg:grid-cols-[2fr_3fr]"
   >
-    <div
-      class="on-night bg-night flex flex-col gap-8 p-5 text-white sm:p-10"
-    >
-
+    <div class="on-night bg-night flex flex-col gap-8 p-5 text-white sm:p-10">
       <div>
         <h3 class="text-xl font-semibold">Hablemos</h3>
         <p class="mt-2 text-slate-300">
@@ -76,7 +73,7 @@
           [attr.aria-describedby]="showError('name') ? 'name-error' : null"
         />
         @if (showError('name')) {
-          <p id="name-error" class="mt-1.5 text-sm text-red-700">
+          <p id="name-error" class="mt-1.5 text-sm text-red-700 dark:text-red-400">
             Escribe tu nombre (mínimo 3 caracteres).
           </p>
         }
@@ -95,7 +92,9 @@
           [attr.aria-describedby]="showError('email') ? 'email-error' : null"
         />
         @if (showError('email')) {
-          <p id="email-error" class="mt-1.5 text-sm text-red-700">Ingresa un correo válido.</p>
+          <p id="email-error" class="mt-1.5 text-sm text-red-700 dark:text-red-400">
+            Ingresa un correo válido.
+          </p>
         }
       </div>
 
@@ -111,7 +110,7 @@
           [attr.aria-describedby]="showError('message') ? 'message-error' : null"
         ></textarea>
         @if (showError('message')) {
-          <p id="message-error" class="mt-1.5 text-sm text-red-700">
+          <p id="message-error" class="mt-1.5 text-sm text-red-700 dark:text-red-400">
             Cuéntame un poco más (mínimo 10 caracteres).
           </p>
         }
@@ -133,7 +132,7 @@
         </p>
         <button
           type="submit"
-          class="btn border-ink bg-ink text-white [--btn-fill:var(--color-accent)] [--btn-text:var(--color-white)]"
+          class="btn border-ink bg-ink text-paper [--btn-fill:var(--color-accent)] [--btn-text:var(--color-on-accent)]"
           [disabled]="status() === 'sending'"
         >
           <ng-icon name="lucideSend" aria-hidden="true" />
@@ -144,13 +143,17 @@
       <div role="status" class="-mt-2 sm:col-span-2">
         @switch (status()) {
           @case ('sent') {
-            <p class="flex items-center gap-2 rounded-xl bg-green-50 px-4 py-3 text-sm text-green-800">
+            <p
+              class="flex items-center gap-2 rounded-xl bg-green-50 px-4 py-3 text-sm text-green-800 dark:bg-green-500/10 dark:text-green-300"
+            >
               <ng-icon name="lucideCircleCheck" size="1.1rem" class="shrink-0" aria-hidden="true" />
               Mensaje enviado. Gracias por escribir.
             </p>
           }
           @case ('error') {
-            <p class="flex items-center gap-2 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">
+            <p
+              class="flex items-center gap-2 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800 dark:bg-red-500/10 dark:text-red-300"
+            >
               <ng-icon name="lucideCircleAlert" size="1.1rem" class="shrink-0" aria-hidden="true" />
               No se pudo enviar. Escríbeme a {{ profile.email }}.
             </p>

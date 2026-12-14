@@ -17,6 +17,8 @@ export const PROFILE: Profile = {
   name: 'Jheymy Barboza Mondragón',
   shortName: 'Jheymy Barboza',
   role: 'Desarrollo aplicaciones web.',
+  roleStart: 'Desarrollo',
+  roleWords: ['aplicaciones web', 'sistemas de ventas', 'apps para el teléfono'],
   about:
     'Estudio Ingeniería de Sistemas e Informática. Trabajo el backend con Spring Boot y la interfaz con Angular o React y Tailwind CSS. Aprendo construyendo proyectos propios.',
   facts: [

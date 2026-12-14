@@ -8,6 +8,10 @@
   --color-line: #dcdcd6;
   --color-night: #0e1a33;
   --color-accent: #1d4ed8;
+  /* Fondo de tarjetas, campos y botones claros. */
+  --color-surface: #ffffff;
+  /* Texto sobre un relleno del color de acento. */
+  --color-on-accent: #ffffff;
   --animate-rise: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 
   --animate-fade: fade 1.6s ease-out both;
@@ -25,6 +29,24 @@
       translate: 0 1.5rem;
     }
   }
+}
+
+/* El modo oscuro lo activa la clase .dark en <html>, no solo la preferencia del sistema. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Tema oscuro: solo cambian las variables. El menú, el footer y los paneles azul noche
+ * se ven igual; la portada termina en el color del fondo para que no haya un corte.
+ */
+.dark {
+  color-scheme: dark;
+  --color-paper: #0b1220;
+  --color-surface: #131c2f;
+  --color-ink: #e6e8eb;
+  --color-muted: #9ba4b4;
+  --color-line: #334262;
+  --color-accent: #6ea8fe;
+  --color-on-accent: #0b1220;
 }
 
 @layer base {
@@ -61,7 +83,7 @@
  * ondula mientras cubre el botón. Cada botón define --btn-fill (relleno) y --btn-text (texto).
  */
 @utility btn {
-  @apply relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-full border px-5 py-2.5 text-sm font-semibold transition-[color,border-color] duration-500 disabled:opacity-60;
+  @apply relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg border px-5 py-2.5 text-sm font-semibold transition-[color,border-color] duration-500 disabled:opacity-60;
 
   &::before {
     content: '';
@@ -98,12 +120,12 @@
 
 /* Campo de formulario: fondo papel que se vuelve blanco y con halo azul al escribir. */
 @utility field {
-  @apply border-line bg-paper w-full rounded-xl border px-4 py-3 transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-slate-400 hover:border-slate-300 focus:border-accent focus:bg-white focus:ring-4 focus:ring-blue-600/15 focus:outline-none aria-invalid:border-red-700 aria-invalid:focus:ring-red-700/15;
+  @apply border-line bg-paper w-full rounded-lg border px-4 py-3 transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-slate-400 hover:border-ink/25 focus:border-accent focus:bg-surface focus:ring-4 focus:ring-blue-600/15 focus:outline-none aria-invalid:border-red-700 aria-invalid:focus:ring-red-700/15 dark:aria-invalid:border-red-400;
 }
 
-/* Etiqueta en forma de píldora para el tipo de proyecto ("Proyecto en equipo"). */
+/* Etiqueta pequeña para el tipo de proyecto ("Proyecto en equipo"). */
 @utility badge {
-  @apply bg-accent/8 text-accent inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
+  @apply bg-accent/8 text-accent inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold;
 }
 
 /* Subtítulo pequeño dentro de un bloque: "Funciones", "Equipo", "Tecnologías". */

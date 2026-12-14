@@ -1,4 +1,4 @@
-<div class="relative mx-auto mt-12 max-w-5xl pb-[6%]">
+<div appTilt [tiltMax]="4" class="relative mx-auto mt-12 max-w-5xl pb-[6%]">
   @for (device of devices; track device.id) {
     <div [class]="layout[device.id].classes">
       <button

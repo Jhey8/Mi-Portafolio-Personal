@@ -3,15 +3,16 @@ import { ChangeDetectionStrategy, Component, inject, viewChild } from '@angular/
 import { NgIcon } from '@ng-icons/core';
 import { SideProject } from '../../core/models/portfolio.model';
 import { PortfolioService } from '../../core/services/portfolio.service';
-import { Reveal } from '../../shared/reveal';
+import { Reveal, RevealFrom } from '../../shared/reveal';
 import { TechList } from '../../shared/tech-list';
+import { Tilt } from '../../shared/tilt';
 import { Collaborators } from './collaborators';
 import { ProjectDetails } from './project-details';
 
 /** "Otros proyectos": portada de tres pantallas y resumen por proyecto; el detalle va en un diálogo. */
 @Component({
   selector: 'app-projects',
-  imports: [Collaborators, NgIcon, NgOptimizedImage, ProjectDetails, Reveal, TechList],
+  imports: [Collaborators, NgIcon, NgOptimizedImage, ProjectDetails, Reveal, TechList, Tilt],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './projects.html',
 })
@@ -28,6 +29,9 @@ export class Projects {
     'relative z-10 w-[36%]',
     'absolute right-[4%] bottom-3 w-[31%] rotate-6',
   ];
+
+  /** Entrada de cada pantalla al hacer scroll: la central crece y las laterales se abren. */
+  protected readonly coverReveal: RevealFrom[] = ['fan-left', 'zoom', 'fan-right'];
 
   private readonly list = new Intl.ListFormat('es', { type: 'conjunction' });
 

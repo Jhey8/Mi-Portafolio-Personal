@@ -2,6 +2,9 @@ export interface Profile {
   name: string;
   shortName: string;
   role: string;
+  /** El rol de la portada en dos partes: un inicio fijo y las palabras que se turnan. */
+  roleStart: string;
+  roleWords: readonly string[];
   about: string;
   facts: readonly IconText[];
   email: string;

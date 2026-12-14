@@ -1,7 +1,7 @@
 <dialog
   #dialog
   aria-labelledby="detalle-titulo"
-  class="text-ink m-auto max-h-[92svh] w-[min(94vw,70rem)] overflow-hidden rounded-3xl bg-white p-0 opacity-100 transition-[opacity,scale,display,overlay] transition-discrete duration-300 backdrop:bg-slate-950/70 backdrop:backdrop-blur-sm not-open:scale-95 not-open:opacity-0 starting:open:scale-95 starting:open:opacity-0"
+  class="text-ink m-auto max-h-[92svh] w-[min(94vw,70rem)] overflow-hidden rounded-3xl bg-surface p-0 opacity-100 transition-[opacity,scale,display,overlay] transition-discrete duration-300 backdrop:bg-slate-950/70 backdrop:backdrop-blur-sm not-open:scale-95 not-open:opacity-0 starting:open:scale-95 starting:open:opacity-0"
   (click)="onDialogClick($event)"
   (keydown)="onKeydown($event)"
   (close)="onClosed()"
@@ -9,7 +9,7 @@
   @if (project(); as project) {
     <button
       type="button"
-      class="border-line absolute top-4 right-4 z-20 grid size-10 cursor-pointer place-items-center rounded-full border bg-white/90 backdrop-blur transition-colors hover:bg-white"
+      class="border-line absolute top-4 right-4 z-20 grid size-10 cursor-pointer place-items-center rounded-lg border bg-surface/90 backdrop-blur transition-colors hover:bg-surface"
       aria-label="Cerrar"
       (click)="close()"
     >
@@ -24,13 +24,13 @@
       <!-- Visor de pantallas -->
       <div
         data-scroll
-        class="flex flex-col items-center gap-4 bg-slate-100 px-4 py-8 sm:px-8 lg:overflow-y-auto"
+        class="flex flex-col items-center gap-4 bg-ink/5 px-4 py-8 sm:px-8 lg:overflow-y-auto"
       >
         @if (screen(); as screen) {
           <div class="flex w-full items-center justify-center gap-2 sm:gap-4">
             <button
               type="button"
-              class="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full bg-white shadow-sm transition hover:shadow-md"
+              class="grid size-10 shrink-0 cursor-pointer place-items-center rounded-lg bg-surface shadow-sm transition hover:shadow-md"
               aria-label="Pantalla anterior"
               (click)="show(index() - 1)"
             >
@@ -45,7 +45,7 @@
             />
             <button
               type="button"
-              class="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full bg-white shadow-sm transition hover:shadow-md"
+              class="grid size-10 shrink-0 cursor-pointer place-items-center rounded-lg bg-surface shadow-sm transition hover:shadow-md"
               aria-label="Pantalla siguiente"
               (click)="show(index() + 1)"
             >
@@ -137,17 +137,17 @@
         </div>
 
         <div
-          class="border-line sticky bottom-0 flex flex-wrap items-center justify-end gap-3 border-t bg-white px-6 py-4 sm:px-10"
+          class="border-line sticky bottom-0 flex flex-wrap items-center justify-end gap-3 border-t bg-surface px-6 py-4 sm:px-10"
         >
           <button
             type="button"
-            class="btn border-line cursor-pointer [--btn-fill:var(--color-ink)] [--btn-text:var(--color-white)]"
+            class="btn border-line cursor-pointer [--btn-fill:var(--color-ink)] [--btn-text:var(--color-paper)]"
             (click)="close()"
           >
             Cerrar
           </button>
           <a
-            class="btn border-ink bg-ink text-white [--btn-fill:var(--color-accent)] [--btn-text:var(--color-white)]"
+            class="btn border-ink bg-ink text-paper [--btn-fill:var(--color-accent)] [--btn-text:var(--color-on-accent)]"
             [href]="project.url"
             target="_blank"
             rel="noopener"

@@ -15,9 +15,24 @@ export class Footer {
   private readonly profile = this.portfolio.profile;
   protected readonly socials = [
     { icon: 'bootstrapGithub', label: 'GitHub', href: this.profile.githubUrl, external: true },
-    { icon: 'bootstrapLinkedin', label: 'LinkedIn', href: this.profile.linkedinUrl, external: true },
-    { icon: 'bootstrapInstagram', label: 'Instagram', href: this.profile.instagramUrl, external: true },
-    { icon: 'bootstrapWhatsapp', label: 'WhatsApp', href: this.profile.whatsappUrl, external: true },
+    {
+      icon: 'bootstrapLinkedin',
+      label: 'LinkedIn',
+      href: this.profile.linkedinUrl,
+      external: true,
+    },
+    {
+      icon: 'bootstrapInstagram',
+      label: 'Instagram',
+      href: this.profile.instagramUrl,
+      external: true,
+    },
+    {
+      icon: 'bootstrapWhatsapp',
+      label: 'WhatsApp',
+      href: this.profile.whatsappUrl,
+      external: true,
+    },
     { icon: 'lucideMail', label: 'Correo', href: `mailto:${this.profile.email}`, external: false },
   ];
 }
