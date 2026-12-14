@@ -52,6 +52,7 @@ export const ICONS = {
   lucideTrendingUp: lucide.lucideTrendingUp,
   lucideTrophy: lucide.lucideTrophy,
   lucideUser: lucide.lucideUser,
+  lucideUsers: lucide.lucideUsers,
   lucideWrench: lucide.lucideWrench,
   simpleAngular: simple.simpleAngular,
   simpleAstro: simple.simpleAstro,

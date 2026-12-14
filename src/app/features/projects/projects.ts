@@ -1,6 +1,7 @@
 import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, viewChild } from '@angular/core';
 import { NgIcon } from '@ng-icons/core';
+import { SideProject } from '../../core/models/portfolio.model';
 import { PortfolioService } from '../../core/services/portfolio.service';
 import { Reveal } from '../../shared/reveal';
 import { TechList } from '../../shared/tech-list';
@@ -27,4 +28,15 @@ export class Projects {
     'relative z-10 w-[36%]',
     'absolute right-[4%] bottom-3 w-[31%] rotate-6',
   ];
+
+  private readonly list = new Intl.ListFormat('es', { type: 'conjunction' });
+
+  protected kindIcon(project: SideProject): string {
+    return project.collaborators.length ? 'lucideUsers' : 'lucideUser';
+  }
+
+  /** Nombres de pila del equipo en una frase: "Fabricio, Gabriel y Fernando". */
+  protected teamNames(project: SideProject): string {
+    return this.list.format(project.collaborators.map((person) => person.name.split(' ')[0]));
+  }
 }

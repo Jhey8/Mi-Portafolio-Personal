@@ -28,9 +28,9 @@ import { Skill } from '../core/models/portfolio.model';
       @if (hidden() > 0) {
         <li
           class="border-line text-muted flex items-center rounded-lg border bg-white px-3 py-1.5 text-sm font-medium"
-          [attr.aria-label]="hidden() + ' tecnologías más'"
+          [title]="hiddenNames()"
         >
-          +{{ hidden() }}
+          +{{ hidden() }} más<span class="sr-only">: {{ hiddenNames() }}</span>
         </li>
       }
     </ul>
@@ -46,4 +46,10 @@ export class TechList {
 
   protected readonly visible = computed(() => this.technologies().slice(0, this.limit()));
   protected readonly hidden = computed(() => this.technologies().length - this.visible().length);
+  protected readonly hiddenNames = computed(() =>
+    this.technologies()
+      .slice(this.limit())
+      .map((technology) => technology.text)
+      .join(', '),
+  );
 }
