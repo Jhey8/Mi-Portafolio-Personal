@@ -10,7 +10,7 @@ describe('System', () => {
     await fixture.whenStable();
     const root: HTMLElement = fixture.nativeElement;
     const tabs = () => [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-    const visiblePanels = () => [...root.querySelectorAll('[role="tabpanel"]:not([hidden])')];
+    const visiblePanels = () => [...root.querySelectorAll('[role="tabpanel"]:not(.invisible)')];
     return { fixture, root, tabs, visiblePanels };
   };
 

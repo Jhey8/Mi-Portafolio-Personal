@@ -2,9 +2,6 @@ export interface Profile {
   name: string;
   shortName: string;
   role: string;
-  /** El rol de la portada en dos partes: el verbo y lo que se resalta en blanco. */
-  roleStart: string;
-  roleFocus: string;
   about: string;
   facts: readonly IconText[];
   email: string;
