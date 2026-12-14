@@ -10,7 +10,12 @@
   <ul class="flex flex-wrap justify-center gap-x-10 gap-y-16">
     @for (project of projects; track project.id) {
       <li appReveal class="w-full max-w-xl md:w-[calc(50%-1.25rem)]">
-        <article class="group flex flex-col items-center text-center">
+        <!-- Al acercarse el mouse o el foco, el detalle se prepara para abrir sin tirones. -->
+        <article
+          class="group flex flex-col items-center text-center"
+          (pointerenter)="details().prepare(project)"
+          (focusin)="details().prepare(project)"
+        >
           <!-- Atajo para el mouse; con teclado se usa el botón "Ver detalles". -->
           <div
             aria-hidden="true"

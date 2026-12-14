@@ -68,6 +68,8 @@ export interface ZoomImage {
 export interface Screenshot extends ZoomImage {
   width: number;
   height: number;
+  /** Versión pequeña para las miniaturas, que no obliga a decodificar la imagen grande. */
+  thumb: string;
 }
 
 export interface PersonLink {

@@ -33,7 +33,8 @@
       <div class="mt-6 flex justify-center">
         <button
           type="button"
-          class="btn border-ink bg-ink text-paper cursor-pointer [--btn-fill:var(--color-accent)] [--btn-text:var(--color-on-accent)]"
+          class="btn border-ink bg-ink text-paper cursor-pointer [--btn-fill:var(--color-accent)] [--btn-text:var(--color-on-accent)] hover:[animation-play-state:paused] focus-visible:[animation-play-state:paused]"
+          [class.motion-safe:animate-beckon]="!open()"
           aria-controls="modulos"
           [attr.aria-expanded]="open()"
           (click)="toggle()"
@@ -89,11 +90,13 @@
               [attr.aria-labelledby]="'tab-' + module.id"
               [class.invisible]="selected() !== i"
               [class.max-lg:hidden]="selected() !== i"
-              class="border-line bg-surface [grid-area:1/1] rounded-2xl border px-5 py-2"
+              class="[grid-area:1/1]"
             >
-              <ul class="divide-line divide-y">
+              <ul class="space-y-2">
                 @for (feature of module.features; track feature) {
-                  <li class="flex items-start gap-3 py-3">
+                  <li
+                    class="border-line bg-surface flex items-start gap-3 rounded-xl border px-4 py-3"
+                  >
                     <ng-icon
                       name="lucideCheck"
                       class="text-accent! mt-1 shrink-0"

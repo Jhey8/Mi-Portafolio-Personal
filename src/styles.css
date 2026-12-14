@@ -15,6 +15,21 @@
   --animate-rise: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 
   --animate-fade: fade 1.6s ease-out both;
+  /* Late suave para invitar a pulsar un botón: crece, vuelve y descansa un momento. */
+  --animate-beckon: beckon 2.2s ease-in-out infinite;
+
+  @keyframes beckon {
+    0%,
+    60%,
+    100% {
+      scale: 1;
+      box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-accent) 0%, transparent);
+    }
+    30% {
+      scale: 1.07;
+      box-shadow: 0 10px 28px -8px color-mix(in oklab, var(--color-accent) 55%, transparent);
+    }
+  }
 
   @keyframes fade {
     from {
@@ -53,6 +68,8 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+    /* Reserva el lugar de la barra de desplazamiento: al abrir un diálogo la página no salta. */
+    scrollbar-gutter: stable;
   }
 
   body {

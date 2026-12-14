@@ -5,9 +5,9 @@ import { Projects } from './projects';
 
 describe('Projects', () => {
   it('abre los detalles y recorre las pantallas con flechas y miniaturas', async () => {
-    // jsdom no implementa los métodos del diálogo nativo.
-    const showModal = vi.fn();
-    HTMLDialogElement.prototype.showModal = showModal;
+    // jsdom no implementa los popovers.
+    const showPopover = vi.fn();
+    HTMLElement.prototype.showPopover = showPopover;
     TestBed.configureTestingModule({ providers: [provideIcons(ICONS)] });
     const fixture = TestBed.createComponent(Projects);
     await fixture.whenStable();
@@ -25,8 +25,8 @@ describe('Projects', () => {
     verDetalles!.click();
     await fixture.whenStable();
 
-    expect(showModal).toHaveBeenCalledTimes(1);
-    expect(document.documentElement.classList).toContain('overflow-hidden');
+    expect(showPopover).toHaveBeenCalledTimes(1);
+    expect(document.documentElement.style.overflow).toBe('hidden');
     expect(root.querySelectorAll('[aria-label="Pantallas de Gym Tracker"] button')).toHaveLength(7);
     expect(current()).toBe('img/gym/resumen.webp');
 
@@ -38,7 +38,8 @@ describe('Projects', () => {
     await click('[aria-label="Pantalla anterior"]');
     expect(current()).toBe('img/gym/resumen-oscuro.webp');
 
-    root.querySelector('app-project-details dialog')!.dispatchEvent(new Event('close'));
-    expect(document.documentElement.classList).not.toContain('overflow-hidden');
+    const closed = Object.assign(new Event('toggle'), { newState: 'closed' });
+    root.querySelector('app-project-details dialog')!.dispatchEvent(closed);
+    expect(document.documentElement.style.overflow).toBe('');
   });
 });

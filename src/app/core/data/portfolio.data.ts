@@ -120,7 +120,14 @@ export const SYSTEM: SystemProduct = {
   ],
 };
 
-const phone = (src: string, label: string) => ({ src, label, width: 800, height: 1644 });
+/** Captura de teléfono; su miniatura está en la carpeta mini/ junto a la imagen. */
+const phone = (src: string, label: string) => ({
+  src,
+  label,
+  width: 800,
+  height: 1644,
+  thumb: src.replace(/([^/]+)$/, 'mini/$1'),
+});
 
 export const SIDE_PROJECTS: readonly SideProject[] = [
   {

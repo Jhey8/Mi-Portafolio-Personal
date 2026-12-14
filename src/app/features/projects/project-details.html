@@ -1,10 +1,18 @@
+<!--
+  Se abre como popover y no como modal: el modal vuelve inerte toda la página de detrás y el
+  navegador recalcula sus estilos al abrir y al cerrar, lo que daba un tirón. El popover queda
+  igual encima, con fondo oscuro, y se cierra con Escape o con un clic fuera; lo que daba el
+  modal (aria-modal, mantener el foco dentro y devolverlo al cerrar) lo hace el componente.
+-->
 <dialog
   #dialog
+  popover
+  aria-modal="true"
   aria-labelledby="detalle-titulo"
-  class="text-ink m-auto max-h-[92svh] w-[min(94vw,70rem)] overflow-hidden rounded-3xl bg-surface p-0 opacity-100 transition-[opacity,scale,display,overlay] transition-discrete duration-300 backdrop:bg-slate-950/70 backdrop:backdrop-blur-sm not-open:scale-95 not-open:opacity-0 starting:open:scale-95 starting:open:opacity-0"
+  class="text-ink m-auto max-h-[92svh] w-[min(94vw,70rem)] overflow-hidden rounded-3xl bg-surface p-0 opacity-100 transition-[opacity,scale,display,overlay] transition-discrete duration-300 backdrop:bg-slate-950/75 not-open:scale-95 not-open:opacity-0 starting:open:scale-95 starting:open:opacity-0"
   (click)="onDialogClick($event)"
   (keydown)="onKeydown($event)"
-  (close)="onClosed()"
+  (toggle)="onToggle($event)"
 >
   @if (project(); as project) {
     <button
@@ -41,7 +49,8 @@
               [alt]="screen.label"
               [width]="screen.width"
               [height]="screen.height"
-              class="h-[min(48svh,30rem)] w-auto min-w-0 object-contain drop-shadow-xl lg:h-[min(62svh,36rem)]"
+              decoding="async"
+              class="h-[min(48svh,30rem)] w-auto min-w-0 object-contain lg:h-[min(62svh,36rem)]"
             />
             <button
               type="button"
@@ -72,13 +81,7 @@
                 [attr.aria-current]="i === index() ? 'true' : null"
                 (click)="show(i)"
               >
-                <img
-                  [src]="item.src"
-                  alt=""
-                  [width]="item.width"
-                  [height]="item.height"
-                  class="h-auto w-full"
-                />
+                <img [src]="item.thumb" alt="" width="80" height="164" class="h-auto w-full" />
               </button>
             </li>
           }
