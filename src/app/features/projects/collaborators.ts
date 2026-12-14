@@ -66,12 +66,12 @@ const AVATAR_COLORS = ['#c7d2fe', '#bae6fd', '#fecaca', '#fde68a', '#bbf7d0'];
             <span class="flex basis-full gap-1 pl-12 sm:basis-auto sm:pl-0">
               @for (link of person.links; track link.url) {
                 <a
-                  class="text-muted hover:text-ink grid size-9 place-items-center rounded-lg transition-colors hover:bg-ink/5"
+                  class="tip text-muted hover:text-ink relative grid size-9 place-items-center rounded-lg transition-colors hover:bg-ink/5"
                   [href]="link.url"
                   target="_blank"
                   rel="noopener"
                   [attr.aria-label]="linkInfo[link.type].label + ' de ' + person.name"
-                  [title]="linkInfo[link.type].label"
+                  [attr.data-tip]="linkInfo[link.type].label"
                 >
                   <ng-icon [name]="linkInfo[link.type].icon" size="1.05rem" aria-hidden="true" />
                 </a>
@@ -127,12 +127,12 @@ const AVATAR_COLORS = ['#c7d2fe', '#bae6fd', '#fecaca', '#fde68a', '#bbf7d0'];
                     @for (link of person.links; track link.url) {
                       <li>
                         <a
-                          class="grid size-8 place-items-center rounded-md transition-colors hover:bg-white/15"
+                          class="tip tip-bottom relative grid size-8 place-items-center rounded-md transition-colors [--tip-bg:var(--color-white)] [--tip-fg:var(--color-night)] hover:bg-white/15"
                           [href]="link.url"
                           target="_blank"
                           rel="noopener"
                           [attr.aria-label]="linkInfo[link.type].label + ' de ' + person.name"
-                          [title]="linkInfo[link.type].label"
+                          [attr.data-tip]="linkInfo[link.type].label"
                         >
                           <ng-icon
                             [name]="linkInfo[link.type].icon"

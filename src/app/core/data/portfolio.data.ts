@@ -19,7 +19,7 @@ export const PROFILE: Profile = {
   shortName: 'Jheymy Barboza',
   role: 'Desarrollo aplicaciones web y móviles.',
   roleStart: 'Desarrollo',
-  roleWords: ['aplicaciones web y móviles', 'sistemas de ventas'],
+  roleFocus: 'aplicaciones web y móviles',
   about:
     'Estudio Ingeniería de Sistemas e Informática. Trabajo el backend con Spring Boot y la interfaz con Angular o React y Tailwind CSS. Aprendo construyendo proyectos propios.',
   facts: [
@@ -216,9 +216,11 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
     skills: [
       { icon: 'simpleSpringboot', text: 'Spring Boot', color: '#4f8a2b' },
       { icon: 'faBrandJava', text: 'Java', color: '#c85f00' },
+      { icon: 'simpleNodedotjs', text: 'Node.js', color: '#3f8b2f' },
       { icon: 'tablerBrandMysql', text: 'MySQL', color: '#31688f' },
       { icon: 'simplePostgresql', text: 'PostgreSQL', color: '#336791' },
       { icon: 'simplePrisma', text: 'Prisma', color: '#2d3748' },
+      { icon: 'simpleSequelize', text: 'Sequelize', color: '#2f7fbd' },
     ],
   },
   {

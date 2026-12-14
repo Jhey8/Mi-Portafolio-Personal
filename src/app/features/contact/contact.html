@@ -6,145 +6,112 @@
   <div appReveal class="mx-auto mb-10 max-w-2xl text-center">
     <h2 id="contacto-titulo" class="text-3xl font-semibold tracking-tight sm:text-4xl">Contacto</h2>
     <p class="text-muted mt-4 text-lg">
-      ¿Tienes un proyecto o quieres saber más del sistema? Escríbeme.
+      Elige un tema y te dejo el mensaje escrito. Toma menos de un minuto.
     </p>
   </div>
 
-  <div
-    appReveal
-    class="border-line mx-auto grid max-w-5xl overflow-hidden rounded-3xl border bg-surface lg:grid-cols-[2fr_3fr]"
-  >
-    <div class="on-night bg-night flex flex-col gap-8 p-5 text-white sm:p-10">
-      <div>
-        <h3 class="text-xl font-semibold">Hablemos</h3>
-        <p class="mt-2 text-slate-300">
-          ¿Prefieres escribir directo? Usa el medio que te quede más cómodo.
-        </p>
-      </div>
-
-      <ul class="space-y-2">
-        @for (channel of channels; track channel.label) {
-          <li>
-            <a
-              [href]="channel.href"
-              [attr.target]="channel.external ? '_blank' : null"
-              [attr.rel]="channel.external ? 'noopener' : null"
-              class="group -mx-3 flex items-center gap-3 rounded-2xl p-3 sm:gap-4 transition-colors hover:bg-white/8"
-            >
-              <span
-                class="grid size-10 shrink-0 place-items-center rounded-xl sm:size-11 bg-white/10 transition-colors group-hover:bg-white group-hover:text-night"
-              >
-                <ng-icon [name]="channel.icon" size="1.25rem" aria-hidden="true" />
-              </span>
-              <span class="min-w-0 flex-1">
-                <span class="block text-xs font-medium tracking-wide text-slate-400 uppercase">{{
-                  channel.label
-                }}</span>
-                <span class="block font-medium [overflow-wrap:anywhere]">{{ channel.value }}</span>
-              </span>
-              <ng-icon
-                name="lucideArrowUpRight"
-                size="1.1rem"
-                class="shrink-0 text-slate-400 transition-[translate,color] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
-                aria-hidden="true"
-              />
-            </a>
-          </li>
-        }
-      </ul>
-    </div>
-
+  <div appReveal class="mx-auto max-w-2xl">
+    <!-- Una conversación: mis preguntas a la izquierda y lo que eliges a la derecha. -->
     <form
       [formGroup]="form"
       (ngSubmit)="submit()"
       novalidate
-      class="flex flex-col p-5 sm:p-10"
+      class="border-line bg-surface overflow-hidden rounded-2xl border shadow-xl shadow-slate-900/5 dark:shadow-black/30"
       aria-label="Escríbeme en tres pasos"
     >
-      @if (status() === 'sent') {
-        <div class="motion-safe:animate-rise my-auto py-6 text-center" role="status">
+      <div class="on-night bg-night flex items-center gap-3 px-4 py-3 text-white sm:px-5">
+        <span class="relative shrink-0">
+          <img
+            src="img/avatar.webp"
+            alt=""
+            width="44"
+            height="44"
+            class="size-11 rounded-full object-cover ring-2 ring-white/15"
+          />
           <span
-            class="mx-auto grid size-14 place-items-center rounded-full bg-green-50 text-green-700 dark:bg-green-500/10 dark:text-green-300"
-          >
-            <ng-icon name="lucideCircleCheck" size="1.8rem" aria-hidden="true" />
-          </span>
-          <h3 #stepTitle tabindex="-1" class="mt-4 text-xl font-semibold outline-none">
-            ¡Mensaje enviado!
-          </h3>
-          <p class="text-muted mt-2">
-            Gracias, {{ form.controls.name.value.split(' ')[0] }}. Te respondo a
-            <span class="text-ink font-medium">{{ form.controls.email.value }}</span> lo antes
-            posible.
-          </p>
-          <button
-            type="button"
-            class="btn border-line mt-6 cursor-pointer [--btn-fill:var(--color-ink)] [--btn-text:var(--color-paper)]"
-            (click)="restart()"
-          >
-            Escribir otro mensaje
-          </button>
-        </div>
-      } @else {
-        <div class="flex items-center justify-between gap-4">
-          <p class="label-title">Paso {{ step() }} de 3</p>
-          <div class="flex gap-1.5" aria-hidden="true">
+            class="ring-night absolute right-0 bottom-0 size-3 rounded-full bg-green-400 ring-2"
+            aria-hidden="true"
+          ></span>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block font-semibold">{{ profile.shortName }}</span>
+          <span class="block truncate text-sm text-slate-300">Te respondo lo antes posible</span>
+        </span>
+        <span class="shrink-0 text-right">
+          <span class="block text-xs font-medium text-slate-300">Paso {{ step() }} de 3</span>
+          <span class="mt-1.5 flex gap-1" aria-hidden="true">
             @for (n of [1, 2, 3]; track n) {
               <span
-                class="h-1.5 w-8 rounded-full transition-colors duration-300"
-                [class]="n <= step() ? 'bg-accent' : 'bg-line'"
+                class="h-1 w-5 rounded-full transition-colors duration-300 sm:w-6"
+                [class]="n <= step() ? 'bg-blue-400' : 'bg-white/15'"
               ></span>
             }
+          </span>
+        </span>
+      </div>
+
+      <div #chat class="bg-paper space-y-4 p-4 sm:p-6">
+        <!-- Paso 1: el tema. -->
+        <p class="bubble-me" tabindex="-1" [attr.data-current]="step() === 1 || null">
+          ¡Hola! Soy {{ firstName }}. ¿En qué te puedo ayudar?
+        </p>
+
+        @if (step() === 1) {
+          <div
+            class="motion-safe:animate-rise grid gap-2.5 [animation-delay:120ms] sm:grid-cols-2"
+          >
+            @for (item of topics; track item.id) {
+              <button
+                type="button"
+                class="group border-line bg-surface hover:border-accent flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-left transition-[border-color,translate] hover:-translate-y-0.5"
+                (click)="chooseTopic(item)"
+              >
+                <span
+                  class="bg-accent/8 text-accent group-hover:bg-accent group-hover:text-on-accent grid size-10 shrink-0 place-items-center rounded-lg transition-colors"
+                >
+                  <ng-icon [name]="item.icon" size="1.2rem" aria-hidden="true" />
+                </span>
+                <span class="min-w-0">
+                  <span class="block font-semibold">{{ item.title }}</span>
+                  <span class="text-muted block text-sm">{{ item.hint }}</span>
+                </span>
+              </button>
+            }
           </div>
-        </div>
+        } @else {
+          <div class="motion-safe:animate-rise flex flex-col items-end gap-1">
+            <p class="bubble-you">{{ topic()?.title }}</p>
+            @if (status() !== 'sent') {
+              <button type="button" class="bubble-edit" (click)="goTo(1)">
+                <ng-icon name="lucideArrowLeft" aria-hidden="true" />Cambiar tema
+              </button>
+            }
+          </div>
 
-        @switch (step()) {
-          @case (1) {
-            <div class="motion-safe:animate-rise mt-6">
-              <h3 #stepTitle tabindex="-1" class="text-xl font-semibold outline-none">
-                ¿En qué te puedo ayudar?
-              </h3>
-              <p class="text-muted mt-1 text-sm">Elige una opción y te dejo el mensaje escrito.</p>
-              <div class="mt-5 grid gap-3 sm:grid-cols-2">
-                @for (item of topics; track item.id) {
-                  <button
-                    type="button"
-                    class="group border-line bg-paper hover:border-accent flex cursor-pointer items-start gap-3 rounded-xl border p-4 text-left transition-[border-color,translate] hover:-translate-y-0.5"
-                    (click)="chooseTopic(item)"
-                  >
-                    <span
-                      class="bg-accent/8 text-accent group-hover:bg-accent group-hover:text-on-accent grid size-10 shrink-0 place-items-center rounded-lg transition-colors"
-                    >
-                      <ng-icon [name]="item.icon" size="1.2rem" aria-hidden="true" />
-                    </span>
-                    <span>
-                      <span class="block font-semibold">{{ item.title }}</span>
-                      <span class="text-muted block text-sm">{{ item.hint }}</span>
-                    </span>
-                  </button>
-                }
-              </div>
-            </div>
-          }
+          <!-- Paso 2: el mensaje, ya escrito. -->
+          <p
+            class="bubble-me motion-safe:animate-rise [animation-delay:150ms]"
+            tabindex="-1"
+            [attr.data-current]="step() === 2 || null"
+          >
+            @if (topic()?.starter) {
+              Te dejé el mensaje escrito. Agrega detalles si quieres, o continúa así.
+            } @else {
+              Cuéntame en pocas palabras qué necesitas.
+            }
+          </p>
 
-          @case (2) {
-            <div class="motion-safe:animate-rise mt-6">
-              <h3 #stepTitle tabindex="-1" class="text-xl font-semibold outline-none">
-                Tu mensaje
-              </h3>
-              <p class="text-muted mt-1 text-sm">
-                @if (topic()?.starter) {
-                  Ya está escrito. Agrega detalles si quieres, o continúa así.
-                } @else {
-                  Cuéntame en pocas palabras qué necesitas.
-                }
-              </p>
-              <label for="message" class="sr-only">Mensaje</label>
+          @if (step() === 2) {
+            <div
+              class="motion-safe:animate-rise ml-auto w-full [animation-delay:250ms] sm:w-[85%]"
+            >
+              <label for="message" class="sr-only">Tu mensaje</label>
               <textarea
                 id="message"
-                rows="5"
+                rows="4"
                 formControlName="message"
                 placeholder="Cuéntame qué necesitas"
-                class="field mt-4 resize-y"
+                class="field bg-surface resize-y"
                 [attr.aria-invalid]="showError('message')"
                 [attr.aria-describedby]="showError('message') ? 'message-error' : null"
               ></textarea>
@@ -153,14 +120,7 @@
                   Cuéntame un poco más (mínimo 10 caracteres).
                 </p>
               }
-              <div class="mt-5 flex items-center justify-between gap-3">
-                <button
-                  type="button"
-                  class="text-muted hover:text-ink flex cursor-pointer items-center gap-2 text-sm font-medium"
-                  (click)="goTo(1)"
-                >
-                  <ng-icon name="lucideArrowLeft" aria-hidden="true" />Cambiar tema
-                </button>
+              <div class="mt-3 flex justify-end">
                 <button
                   type="button"
                   class="btn border-ink bg-ink text-paper cursor-pointer [--btn-fill:var(--color-accent)] [--btn-text:var(--color-on-accent)]"
@@ -170,16 +130,65 @@
                 </button>
               </div>
             </div>
-          }
+          } @else {
+            <div class="motion-safe:animate-rise flex flex-col items-end gap-1">
+              <p class="bubble-you whitespace-pre-line">{{ form.controls.message.value.trim() }}</p>
+              @if (status() !== 'sent') {
+                <button type="button" class="bubble-edit" (click)="goTo(2)">
+                  <ng-icon name="lucideArrowLeft" aria-hidden="true" />Editar mensaje
+                </button>
+              }
+            </div>
 
-          @case (3) {
-            <div class="motion-safe:animate-rise mt-6">
-              <h3 #stepTitle tabindex="-1" class="text-xl font-semibold outline-none">
-                ¿Cómo prefieres que te responda?
-              </h3>
-              <div class="mt-5 grid gap-3 sm:grid-cols-2">
+            <!-- Paso 3: por dónde responder. -->
+            <p
+              class="bubble-me motion-safe:animate-rise [animation-delay:150ms]"
+              tabindex="-1"
+              [attr.data-current]="(step() === 3 && status() !== 'sent') || null"
+            >
+              ¿Cómo prefieres que te responda?
+            </p>
+
+            @if (status() === 'sent') {
+              <p class="bubble-you motion-safe:animate-rise ml-auto">
+                Por correo: {{ form.controls.name.value.trim() }} ·
+                {{ form.controls.email.value.trim() }}
+              </p>
+              <div
+                class="bubble-me motion-safe:animate-rise [animation-delay:150ms]"
+                role="status"
+                tabindex="-1"
+                data-current
+              >
+                <p class="flex items-center gap-2 font-semibold">
+                  <ng-icon
+                    name="lucideCircleCheck"
+                    size="1.15rem"
+                    class="text-green-700 dark:text-green-400"
+                    aria-hidden="true"
+                  />¡Mensaje enviado!
+                </p>
+                <p class="mt-1">
+                  Gracias, {{ form.controls.name.value.trim().split(' ')[0] }}. Te respondo a
+                  <span class="font-medium">{{ form.controls.email.value.trim() }}</span> lo antes
+                  posible.
+                </p>
+              </div>
+              <div class="flex justify-center pt-2">
+                <button
+                  type="button"
+                  class="btn border-line bg-surface cursor-pointer [--btn-fill:var(--color-ink)] [--btn-text:var(--color-paper)]"
+                  (click)="restart()"
+                >
+                  <ng-icon name="lucideRotateCcw" aria-hidden="true" />Escribir otro mensaje
+                </button>
+              </div>
+            } @else {
+              <div
+                class="motion-safe:animate-rise grid gap-2.5 [animation-delay:250ms] sm:grid-cols-2"
+              >
                 <a
-                  class="group border-line bg-paper flex items-start gap-3 rounded-xl border p-4 transition-[border-color,translate] hover:-translate-y-0.5 hover:border-[#25d366]"
+                  class="group border-line bg-surface flex items-center gap-3 rounded-xl border p-3 transition-[border-color,translate] hover:-translate-y-0.5 hover:border-[#25d366]"
                   [href]="whatsappHref()"
                   target="_blank"
                   rel="noopener"
@@ -189,25 +198,23 @@
                   >
                     <ng-icon name="bootstrapWhatsapp" size="1.2rem" aria-hidden="true" />
                   </span>
-                  <span>
+                  <span class="min-w-0">
                     <span class="block font-semibold">WhatsApp</span>
-                    <span class="text-muted block text-sm"
-                      >Se abre el chat con tu mensaje listo</span
-                    >
+                    <span class="text-muted block text-sm">Se abre el chat con tu mensaje</span>
                   </span>
                 </a>
                 <button
                   type="button"
-                  class="group border-line bg-paper hover:border-accent aria-pressed:border-accent flex cursor-pointer items-start gap-3 rounded-xl border p-4 text-left transition-[border-color,translate] hover:-translate-y-0.5"
+                  class="group border-line bg-surface hover:border-accent aria-pressed:border-accent flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-left transition-[border-color,translate] hover:-translate-y-0.5"
                   [attr.aria-pressed]="channel() === 'email'"
-                  (click)="channel.set('email')"
+                  (click)="chooseEmail()"
                 >
                   <span
                     class="bg-accent/8 text-accent group-hover:bg-accent group-hover:text-on-accent group-aria-pressed:bg-accent group-aria-pressed:text-on-accent grid size-10 shrink-0 place-items-center rounded-lg transition-colors"
                   >
                     <ng-icon name="lucideMail" size="1.2rem" aria-hidden="true" />
                   </span>
-                  <span>
+                  <span class="min-w-0">
                     <span class="block font-semibold">Correo</span>
                     <span class="text-muted block text-sm">Solo tu nombre y tu correo</span>
                   </span>
@@ -215,84 +222,74 @@
               </div>
 
               @if (channel() === 'email') {
-                <div class="motion-safe:animate-rise mt-5 grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <label for="name" class="mb-1.5 block text-sm font-medium">Nombre</label>
+                <div class="motion-safe:animate-rise border-line bg-surface rounded-xl border p-4">
+                  <div class="grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <label for="name" class="mb-1.5 block text-sm font-medium">Nombre</label>
+                      <input
+                        id="name"
+                        type="text"
+                        formControlName="name"
+                        autocomplete="name"
+                        placeholder="Tu nombre"
+                        class="field"
+                        [attr.aria-invalid]="showError('name')"
+                        [attr.aria-describedby]="showError('name') ? 'name-error' : null"
+                      />
+                      @if (showError('name')) {
+                        <p id="name-error" class="mt-1.5 text-sm text-red-700 dark:text-red-400">
+                          Escribe tu nombre (mínimo 3 caracteres).
+                        </p>
+                      }
+                    </div>
+                    <div>
+                      <label for="email" class="mb-1.5 block text-sm font-medium">Correo</label>
+                      <input
+                        id="email"
+                        type="email"
+                        formControlName="email"
+                        autocomplete="email"
+                        placeholder="tu@correo.com"
+                        class="field"
+                        [attr.aria-invalid]="showError('email')"
+                        [attr.aria-describedby]="showError('email') ? 'email-error' : null"
+                      />
+                      @if (showError('email')) {
+                        <p id="email-error" class="mt-1.5 text-sm text-red-700 dark:text-red-400">
+                          Ingresa un correo válido.
+                        </p>
+                      }
+                    </div>
                     <input
-                      id="name"
                       type="text"
-                      formControlName="name"
-                      autocomplete="name"
-                      placeholder="Tu nombre"
-                      class="field"
-                      [attr.aria-invalid]="showError('name')"
-                      [attr.aria-describedby]="showError('name') ? 'name-error' : null"
+                      formControlName="honeypot"
+                      class="hidden"
+                      tabindex="-1"
+                      autocomplete="off"
+                      aria-hidden="true"
                     />
-                    @if (showError('name')) {
-                      <p id="name-error" class="mt-1.5 text-sm text-red-700 dark:text-red-400">
-                        Escribe tu nombre (mínimo 3 caracteres).
-                      </p>
-                    }
                   </div>
-                  <div>
-                    <label for="email" class="mb-1.5 block text-sm font-medium">Correo</label>
-                    <input
-                      id="email"
-                      type="email"
-                      formControlName="email"
-                      autocomplete="email"
-                      placeholder="tu@correo.com"
-                      class="field"
-                      [attr.aria-invalid]="showError('email')"
-                      [attr.aria-describedby]="showError('email') ? 'email-error' : null"
-                    />
-                    @if (showError('email')) {
-                      <p id="email-error" class="mt-1.5 text-sm text-red-700 dark:text-red-400">
-                        Ingresa un correo válido.
-                      </p>
-                    }
+                  <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+                    <p class="text-muted flex items-center gap-2 text-sm">
+                      <ng-icon name="lucideShieldCheck" class="shrink-0" aria-hidden="true" />
+                      Solo lo uso para responderte.
+                    </p>
+                    <button
+                      type="submit"
+                      class="btn border-ink bg-ink text-paper cursor-pointer [--btn-fill:var(--color-accent)] [--btn-text:var(--color-on-accent)]"
+                      [disabled]="status() === 'sending'"
+                    >
+                      <ng-icon name="lucideSend" aria-hidden="true" />
+                      {{ status() === 'sending' ? 'Enviando…' : 'Enviar mensaje' }}
+                    </button>
                   </div>
-                  <input
-                    type="text"
-                    formControlName="honeypot"
-                    class="hidden"
-                    tabindex="-1"
-                    autocomplete="off"
-                    aria-hidden="true"
-                  />
                 </div>
               }
 
-              <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
-                <button
-                  type="button"
-                  class="text-muted hover:text-ink flex cursor-pointer items-center gap-2 text-sm font-medium"
-                  (click)="goTo(2)"
-                >
-                  <ng-icon name="lucideArrowLeft" aria-hidden="true" />Editar mensaje
-                </button>
-                @if (channel() === 'email') {
-                  <button
-                    type="submit"
-                    class="btn border-ink bg-ink text-paper cursor-pointer [--btn-fill:var(--color-accent)] [--btn-text:var(--color-on-accent)]"
-                    [disabled]="status() === 'sending'"
-                  >
-                    <ng-icon name="lucideSend" aria-hidden="true" />
-                    {{ status() === 'sending' ? 'Enviando…' : 'Enviar mensaje' }}
-                  </button>
-                }
-              </div>
-
-              @if (channel() === 'email') {
-                <p class="text-muted mt-4 flex items-center gap-2 text-sm">
-                  <ng-icon name="lucideShieldCheck" class="shrink-0" aria-hidden="true" />
-                  Uso tus datos solo para responder tu mensaje.
-                </p>
-              }
               <div role="status">
                 @if (status() === 'error') {
                   <p
-                    class="mt-4 flex items-center gap-2 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800 dark:bg-red-500/10 dark:text-red-300"
+                    class="flex items-center gap-2 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800 dark:bg-red-500/10 dark:text-red-300"
                   >
                     <ng-icon
                       name="lucideCircleAlert"
@@ -304,10 +301,30 @@
                   </p>
                 }
               </div>
-            </div>
+            }
           }
         }
-      }
+      </div>
     </form>
+
+    <!-- Para quien prefiere escribir sin pasos. -->
+    <div class="mt-8 text-center">
+      <p class="text-muted text-sm">¿Prefieres escribir directo?</p>
+      <ul class="mt-3 flex flex-wrap justify-center gap-2">
+        @for (direct of channels; track direct.label) {
+          <li>
+            <a
+              [href]="direct.href"
+              [attr.target]="direct.external ? '_blank' : null"
+              [attr.rel]="direct.external ? 'noopener' : null"
+              [attr.aria-label]="direct.label === direct.value ? null : direct.label + ': ' + direct.value"
+              class="border-line bg-surface hover:border-accent hover:text-accent flex items-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-medium transition-colors"
+            >
+              <ng-icon [name]="direct.icon" size="1.05rem" aria-hidden="true" />{{ direct.value }}
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
   </div>
 </section>

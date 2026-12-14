@@ -13,13 +13,13 @@ import { ScrollSpyService } from '../../core/services/scroll-spy.service';
       target="_blank"
       rel="noopener"
       aria-label="Solicitar demo por WhatsApp"
-      title="Solicitar demo por WhatsApp"
+      data-tip="Pedir una demo por WhatsApp"
       [class.invisible]="hidden()"
       [class.opacity-0]="hidden()"
       [class.translate-y-4]="hidden()"
       [attr.aria-hidden]="hidden() || null"
       [attr.tabindex]="hidden() ? -1 : null"
-      class="fixed right-4 bottom-4 z-40 grid size-14 place-items-center rounded-xl bg-[#25d366] text-white shadow-lg shadow-black/25 transition-[opacity,translate,scale,visibility] duration-300 hover:scale-110"
+      class="tip tip-left fixed right-4 bottom-4 z-40 grid size-14 place-items-center rounded-xl bg-[#25d366] text-white shadow-lg shadow-black/25 transition-[opacity,translate,scale,visibility] duration-300 hover:scale-110"
     >
       <ng-icon name="bootstrapWhatsapp" size="1.7rem" aria-hidden="true" />
     </a>

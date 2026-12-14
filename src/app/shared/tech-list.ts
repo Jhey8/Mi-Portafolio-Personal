@@ -27,8 +27,8 @@ import { Skill } from '../core/models/portfolio.model';
       }
       @if (hidden() > 0) {
         <li
-          class="border-line text-muted flex items-center rounded-lg border bg-surface px-3 py-1.5 text-sm font-medium"
-          [title]="hiddenNames()"
+          class="tip border-line text-muted relative flex cursor-default items-center rounded-lg border bg-surface px-3 py-1.5 text-sm font-medium"
+          [attr.data-tip]="hiddenNames()"
         >
           +{{ hidden() }} más<span class="sr-only">: {{ hiddenNames() }}</span>
         </li>

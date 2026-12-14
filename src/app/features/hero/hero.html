@@ -57,12 +57,8 @@
     <p
       class="motion-safe:animate-rise mt-4 text-xl text-blue-300 [animation-delay:400ms] sm:text-2xl"
     >
-      <!-- En el teléfono "Desarrollo" va en su propia línea, así el texto de abajo no salta
-           cuando cambia la frase. -->
-      <span aria-hidden="true"
-        ><span class="block sm:inline">{{ portfolio.profile.roleStart }}</span>{{ ' ' }}<app-rotating-words class="font-medium text-white" [words]="portfolio.profile.roleWords"
-      /></span>
-      <span class="sr-only">{{ roleSentence }}</span>
+      {{ portfolio.profile.roleStart }}
+      <span class="font-medium text-white">{{ portfolio.profile.roleFocus }}</span>
     </p>
     <p
       class="motion-safe:animate-rise mt-4 max-w-2xl text-slate-300 [animation-delay:500ms] sm:text-lg"

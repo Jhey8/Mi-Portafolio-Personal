@@ -5,18 +5,17 @@
       <p class="mt-2">{{ portfolio.profile.role }}</p>
 
       <ul
-        class="mt-6 flex gap-3 [--btn-fill:var(--color-white)] [--btn-text:var(--color-night)]"
+        class="mt-6 flex gap-3 [--btn-fill:var(--color-white)] [--btn-text:var(--color-night)] [--tip-bg:var(--color-white)] [--tip-fg:var(--color-night)]"
         aria-label="Redes y contacto"
       >
         @for (social of socials; track social.label) {
-          <li>
+          <li class="tip relative" [attr.data-tip]="social.label">
             <a
               class="btn border-white/20 px-3 text-white"
               [href]="social.href"
               [attr.target]="social.external ? '_blank' : null"
               [attr.rel]="social.external ? 'noopener' : null"
               [attr.aria-label]="social.label"
-              [title]="social.label"
             >
               <ng-icon [name]="social.icon" size="1.15rem" aria-hidden="true" />
             </a>
