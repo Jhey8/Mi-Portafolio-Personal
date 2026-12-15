@@ -10,7 +10,7 @@ describe('System', () => {
     await fixture.whenStable();
     const root: HTMLElement = fixture.nativeElement;
     const tabs = () => [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-    const visiblePanels = () => [...root.querySelectorAll('[role="tabpanel"]:not([hidden])')];
+    const visiblePanels = () => [...root.querySelectorAll('[role="tabpanel"]:not(.invisible)')];
     return { fixture, root, tabs, visiblePanels };
   };
 
@@ -21,6 +21,25 @@ describe('System', () => {
     await fixture.whenStable();
 
     expect(visiblePanels().map((panel) => panel.id)).toEqual(['panel-inventario']);
+  });
+
+  it('muestra los módulos al pulsar el botón y los vuelve a ocultar', async () => {
+    const { fixture, root } = await render();
+    const toggle = root.querySelector<HTMLButtonElement>('[aria-controls="modulos"]')!;
+    const modules = root.querySelector('#modulos')!;
+
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(modules.classList).toContain('invisible');
+
+    toggle.click();
+    await fixture.whenStable();
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(modules.classList).not.toContain('invisible');
+    expect(toggle.textContent).toContain('Ocultar módulos');
+
+    toggle.click();
+    await fixture.whenStable();
+    expect(modules.classList).toContain('invisible');
   });
 
   it('cambia de pestaña con las flechas', async () => {

@@ -14,6 +14,16 @@
     <link rel="canonical" href="https://jheybm.online/" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
+    <!-- Aplica el tema antes de pintar la página para que no se vea un destello claro. -->
+    <script>
+      try {
+        var tema = localStorage.getItem('tema');
+        if (tema === 'oscuro' || (!tema && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
+
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://jheybm.online/" />
     <meta property="og:title" content="Jheymy Barboza | Desarrollo web" />

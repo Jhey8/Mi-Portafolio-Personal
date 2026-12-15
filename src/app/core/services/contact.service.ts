@@ -15,8 +15,9 @@ export class ContactService {
   private readonly endpoint = `https://formsubmit.co/ajax/${PROFILE.email}`;
 
   /** Emite solo si FormSubmit confirma el envío; en cualquier otro caso lanza error. */
-  send({ name, email, message }: ContactMessage): Observable<void> {
-    const body = { name, email, message, _subject: 'Nuevo mensaje desde el portafolio' };
+  send({ name, email, message, topic }: ContactMessage): Observable<void> {
+    const subject = topic ? `Portafolio: ${topic}` : 'Nuevo mensaje desde el portafolio';
+    const body = { name, email, message, _subject: subject };
 
     return this.http.post<FormSubmitResponse>(this.endpoint, body).pipe(
       timeout(15_000),

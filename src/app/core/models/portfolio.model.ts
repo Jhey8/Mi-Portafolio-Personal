@@ -59,8 +59,62 @@ export interface SkillGroup {
   skills: readonly Skill[];
 }
 
+/** Imagen que se puede ampliar en un diálogo. */
+export interface ZoomImage {
+  src: string;
+  label: string;
+}
+
+export interface Screenshot extends ZoomImage {
+  width: number;
+  height: number;
+  /** Versión pequeña para las miniaturas, que no obliga a decodificar la imagen grande. */
+  thumb: string;
+}
+
+export interface PersonLink {
+  type: 'github' | 'linkedin' | 'web' | 'instagram';
+  url: string;
+}
+
+/** Persona que participó en un proyecto. Sin `photo` se muestran sus iniciales. */
+export interface Collaborator {
+  name: string;
+  /** Carrera o rol, debajo del nombre. */
+  role?: string;
+  photo?: string;
+  links: readonly PersonLink[];
+}
+
+/** Proyecto personal: tarjeta en "Otros proyectos" con sus detalles en un diálogo. */
+export interface SideProject {
+  id: string;
+  name: string;
+  kind: string;
+  description: string;
+  url: string;
+  technologies: readonly Skill[];
+  features: readonly IconText[];
+  screens: readonly Screenshot[];
+  /** Posiciones en `screens` de las tres pantallas de la portada: izquierda, centro, derecha. */
+  cover: readonly [number, number, number];
+  /** Quienes trabajaron en el proyecto además de mí; vacío si lo hice solo. */
+  collaborators: readonly Collaborator[];
+}
+
+/** Tema que se elige en el primer paso del contacto; `starter` es el mensaje inicial. */
+export interface ContactTopic {
+  id: string;
+  icon: string;
+  title: string;
+  hint: string;
+  starter: string;
+}
+
 export interface ContactMessage {
   name: string;
   email: string;
   message: string;
+  /** Tema elegido; va en el asunto del correo. */
+  topic?: string;
 }

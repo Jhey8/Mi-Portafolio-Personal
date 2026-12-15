@@ -8,9 +8,28 @@
   --color-line: #dcdcd6;
   --color-night: #0e1a33;
   --color-accent: #1d4ed8;
+  /* Fondo de tarjetas, campos y botones claros. */
+  --color-surface: #ffffff;
+  /* Texto sobre un relleno del color de acento. */
+  --color-on-accent: #ffffff;
   --animate-rise: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 
   --animate-fade: fade 1.6s ease-out both;
+  /* Late suave para invitar a pulsar un botón: crece, vuelve y descansa un momento. */
+  --animate-beckon: beckon 2.2s ease-in-out infinite;
+
+  @keyframes beckon {
+    0%,
+    60%,
+    100% {
+      scale: 1;
+      box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-accent) 0%, transparent);
+    }
+    30% {
+      scale: 1.07;
+      box-shadow: 0 10px 28px -8px color-mix(in oklab, var(--color-accent) 55%, transparent);
+    }
+  }
 
   @keyframes fade {
     from {
@@ -27,10 +46,30 @@
   }
 }
 
+/* El modo oscuro lo activa la clase .dark en <html>, no solo la preferencia del sistema. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Tema oscuro: solo cambian las variables. El menú, el footer y los paneles azul noche
+ * se ven igual; la portada termina en el color del fondo para que no haya un corte.
+ */
+.dark {
+  color-scheme: dark;
+  --color-paper: #0b1220;
+  --color-surface: #131c2f;
+  --color-ink: #e6e8eb;
+  --color-muted: #9ba4b4;
+  --color-line: #334262;
+  --color-accent: #6ea8fe;
+  --color-on-accent: #0b1220;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+    /* Reserva el lugar de la barra de desplazamiento: al abrir un diálogo la página no salta. */
+    scrollbar-gutter: stable;
   }
 
   body {
@@ -61,7 +100,7 @@
  * ondula mientras cubre el botón. Cada botón define --btn-fill (relleno) y --btn-text (texto).
  */
 @utility btn {
-  @apply relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-full border px-5 py-2.5 text-sm font-semibold transition-[color,border-color] duration-500 disabled:opacity-60;
+  @apply relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg border px-5 py-2.5 text-sm font-semibold transition-[color,border-color] duration-500 disabled:opacity-60;
 
   &::before {
     content: '';
@@ -98,7 +137,104 @@
 
 /* Campo de formulario: fondo papel que se vuelve blanco y con halo azul al escribir. */
 @utility field {
-  @apply border-line bg-paper w-full rounded-xl border px-4 py-3 transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-slate-400 hover:border-slate-300 focus:border-accent focus:bg-white focus:ring-4 focus:ring-blue-600/15 focus:outline-none aria-invalid:border-red-700 aria-invalid:focus:ring-red-700/15;
+  @apply border-line bg-paper w-full rounded-lg border px-4 py-3 transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-slate-400 hover:border-ink/25 focus:border-accent focus:bg-surface focus:ring-4 focus:ring-blue-600/15 focus:outline-none aria-invalid:border-red-700 aria-invalid:focus:ring-red-700/15 dark:aria-invalid:border-red-400;
+}
+
+/* Etiqueta pequeña para el tipo de proyecto ("Proyecto en equipo"). */
+@utility badge {
+  @apply bg-accent/8 text-accent inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold;
+}
+
+/* Subtítulo pequeño dentro de un bloque: "Funciones", "Equipo", "Tecnologías". */
+@utility label-title {
+  @apply text-muted text-xs font-semibold tracking-wider uppercase;
+}
+
+/* Burbujas del contacto: las mías a la izquierda, las de quien escribe a la derecha. */
+@utility bubble-me {
+  @apply border-line bg-surface w-fit max-w-[88%] rounded-2xl rounded-tl-md border px-4 py-2.5 outline-none sm:max-w-[80%];
+}
+
+@utility bubble-you {
+  @apply bg-accent text-on-accent w-fit max-w-[88%] rounded-2xl rounded-tr-md px-4 py-2.5 [overflow-wrap:anywhere] sm:max-w-[80%];
+}
+
+/* Enlace pequeño debajo de una burbuja para volver a ese paso. */
+@utility bubble-edit {
+  @apply text-muted hover:text-ink flex cursor-pointer items-center gap-1.5 px-1 text-xs font-medium transition-colors;
+}
+
+/*
+ * Etiqueta flotante al pasar el mouse o enfocar con el teclado, con el texto de data-tip.
+ * Reemplaza al title del navegador, que tarda en salir y no sigue el estilo de la página.
+ * Sale arriba; tip-bottom la pone abajo y tip-left a la izquierda. El color se cambia con
+ * --tip-bg y --tip-fg (sobre fondos azul noche conviene la versión clara). El elemento
+ * necesita una posición (relative, fixed…) para que la etiqueta se ubique junto a él.
+ */
+@utility tip {
+  &::after {
+    content: attr(data-tip);
+    /* Los lectores de pantalla ya tienen el aria-label: no leen la etiqueta dos veces. */
+    content: attr(data-tip) / '';
+    position: absolute;
+    z-index: 30;
+    left: 50%;
+    bottom: calc(100% + 0.5rem);
+    width: max-content;
+    max-width: 15rem;
+    padding: 0.375rem 0.625rem;
+    border-radius: 0.5rem;
+    background: var(--tip-bg, var(--color-night));
+    color: var(--tip-fg, var(--color-white));
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.12),
+      0 8px 20px -6px rgb(0 0 0 / 0.35);
+    font-size: 0.8125rem;
+    font-weight: 450;
+    line-height: 1.35;
+    letter-spacing: normal;
+    text-align: center;
+    text-transform: none;
+    white-space: normal;
+    pointer-events: none;
+    opacity: 0;
+    translate: var(--tip-from, -50% 0.25rem);
+    transition:
+      opacity 0.15s ease-out,
+      translate 0.15s ease-out;
+  }
+
+  /* En pantallas táctiles el hover se queda pegado tras tocar: ahí solo con el teclado. */
+  @media (hover: hover) {
+    &:hover::after {
+      opacity: 1;
+      translate: var(--tip-to, -50% 0);
+    }
+  }
+
+  &:has(:focus-visible)::after,
+  &:focus-visible::after {
+    opacity: 1;
+    translate: var(--tip-to, -50% 0);
+  }
+}
+
+@utility tip-bottom {
+  &::after {
+    bottom: auto;
+    top: calc(100% + 0.5rem);
+    --tip-from: -50% -0.25rem;
+  }
+}
+
+@utility tip-left {
+  &::after {
+    left: auto;
+    bottom: 50%;
+    right: calc(100% + 0.625rem);
+    --tip-from: 0.25rem 50%;
+    --tip-to: 0 50%;
+  }
 }
 
 @utility link {

@@ -11,7 +11,7 @@
       Las herramientas con las que construyo, del servidor a la interfaz.
     </p>
   </div>
-  <div class="mx-auto max-w-4xl space-y-8">
+  <div class="mx-auto max-w-5xl space-y-8">
     @for (group of portfolio.skillGroups; track group.title) {
       <div appReveal>
         <h3 class="text-muted mb-3 flex items-center justify-center gap-2 font-medium">
@@ -19,13 +19,18 @@
         </h3>
         <ul class="flex flex-wrap justify-center gap-3">
           @for (skill of group.skills; track skill.text) {
+            <!--
+              El icono toma el color de la marca al pasar el mouse (en pantallas táctiles, siempre).
+              En modo oscuro ese color se aclara con blanco: hay marcas casi negras (Prisma,
+              GitHub) que si no se perderían en el fondo.
+            -->
             <li
               [style.--brand]="skill.color"
-              class="group border-line flex items-center gap-2 rounded-xl border bg-white px-4 py-3 font-medium transition hover:-translate-y-1 hover:border-(--brand) hover:shadow-md [@media(hover:none)]:border-(--brand)/35"
+              class="group border-line flex items-center gap-2 rounded-xl border bg-surface px-4 py-3 font-medium transition [--tone:var(--brand)] hover:-translate-y-1 hover:border-(--tone) hover:shadow-md dark:[--tone:color-mix(in_oklab,var(--brand)_60%,white)] dark:hover:shadow-black/40 [@media(hover:none)]:border-(--tone)/35"
             >
               <ng-icon
                 [name]="skill.icon"
-                class="transition-colors group-hover:text-(--brand)! [@media(hover:none)]:text-(--brand)!"
+                class="transition-colors group-hover:text-(--tone)! [@media(hover:none)]:text-(--tone)!"
                 size="1.35rem"
                 aria-hidden="true"
               />

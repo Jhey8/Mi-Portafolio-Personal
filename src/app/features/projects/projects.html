@@ -1,0 +1,86 @@
+<section aria-labelledby="otros-titulo" class="border-line border-t py-16 sm:py-20">
+  <div appReveal class="mx-auto mb-10 max-w-2xl text-center">
+    <h2 id="otros-titulo" class="text-3xl font-semibold tracking-tight sm:text-4xl">
+      Otros proyectos
+    </h2>
+    <p class="text-muted mt-4 text-lg">Más aplicaciones en las que he trabajado.</p>
+  </div>
+
+  <!-- Flex y no grid: con un solo proyecto queda centrado en vez de a la izquierda. -->
+  <ul class="flex flex-wrap justify-center gap-x-10 gap-y-16">
+    @for (project of projects; track project.id) {
+      <li appReveal class="w-full max-w-xl md:w-[calc(50%-1.25rem)]">
+        <!-- Al acercarse el mouse o el foco, el detalle se prepara para abrir sin tirones. -->
+        <article
+          class="group flex flex-col items-center text-center"
+          (pointerenter)="details().prepare(project)"
+          (focusin)="details().prepare(project)"
+        >
+          <!-- Atajo para el mouse; con teclado se usa el botón "Ver detalles". -->
+          <div
+            aria-hidden="true"
+            appTilt
+            [tiltMax]="10"
+            class="relative mx-auto flex w-full max-w-[18rem] cursor-pointer justify-center pt-2 sm:max-w-[24rem]"
+            (click)="details().open(project)"
+          >
+            @for (index of project.cover; track index; let slot = $index) {
+              <img
+                [ngSrc]="project.screens[index].src"
+                [width]="project.screens[index].width"
+                [height]="project.screens[index].height"
+                alt=""
+                [appReveal]="coverReveal[slot]"
+                class="h-auto drop-shadow-xl transition-[translate,rotate,scale,opacity] duration-500 group-hover:-translate-y-2"
+                [class]="coverSlots[slot]"
+              />
+            }
+          </div>
+
+          <p class="badge mt-4 sm:mt-6">
+            <ng-icon [name]="kindIcon(project)" size="0.9rem" aria-hidden="true" />
+            {{ project.kind }}
+          </p>
+          <h3 class="mt-2 text-3xl font-semibold tracking-tight">{{ project.name }}</h3>
+          <p class="text-muted mt-3 max-w-md">{{ project.description }}</p>
+          <app-tech-list
+            class="mt-4 block"
+            align="justify-center"
+            [label]="'Tecnologías de ' + project.name"
+            [technologies]="project.technologies"
+            [limit]="3"
+          />
+
+          @if (project.collaborators.length) {
+            <div class="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+              <app-collaborators [people]="project.collaborators" [project]="project.name" />
+              <p class="text-muted text-sm">
+                Con <span class="text-ink font-medium">{{ teamNames(project) }}</span>
+              </p>
+            </div>
+          }
+
+          <div class="mt-5 flex flex-wrap justify-center gap-3">
+            <button
+              type="button"
+              class="btn border-ink bg-ink cursor-pointer text-paper [--btn-fill:var(--color-accent)] [--btn-text:var(--color-on-accent)]"
+              (click)="details().open(project)"
+            >
+              <ng-icon name="lucideLayoutGrid" size="1.1rem" aria-hidden="true" />Ver detalles
+            </button>
+            <a
+              class="btn border-line bg-surface [--btn-fill:var(--color-ink)] [--btn-text:var(--color-paper)]"
+              [href]="project.url"
+              target="_blank"
+              rel="noopener"
+            >
+              <ng-icon name="lucideExternalLink" size="1.1rem" aria-hidden="true" />Abrir la app
+            </a>
+          </div>
+        </article>
+      </li>
+    }
+  </ul>
+
+  <app-project-details />
+</section>

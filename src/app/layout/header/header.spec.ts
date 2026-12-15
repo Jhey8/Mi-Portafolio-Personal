@@ -9,7 +9,7 @@ describe('Header', () => {
     const fixture = TestBed.createComponent(Header);
     await fixture.whenStable();
     const root: HTMLElement = fixture.nativeElement;
-    const button = root.querySelector('button')!;
+    const button = root.querySelector<HTMLButtonElement>('[aria-controls="menu-principal"]')!;
     const menu = root.querySelector<HTMLElement>('#menu-principal')!;
     return { fixture, button, menu };
   };
